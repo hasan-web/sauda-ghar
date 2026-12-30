@@ -162,7 +162,7 @@ async function pay(o) {
 async function check(no, proof, tell = true) {
   const o = findOrder(no); if (!o?.rzp || o.paid) return;
   let r; try { r = await api('check', { order: o.rzp.id, ...proof }) } catch { if (tell) say('Payment ki khabar abhi nahin mili. Thodi der baad check karein.'); return }
-  if (r.paid) { o.paid = true; o.text = o.text.replace('Payment: Online', `Payment: Online ho gayi, Razorpay ${proof?.payment || o.rzp.id}`); last = o; put(o); emptyIfSame(o); if (location.hash === '#order-' + no) route() }
+  if (r.paid) { $('#toast').hidden = true; o.paid = true; o.text = o.text.replace('Payment: Online', `Payment: Online ho gayi, Razorpay ${proof?.payment || o.rzp.id}`); last = o; put(o); emptyIfSame(o); if (location.hash === '#order-' + no) route() }
   else if (tell) say('Payment abhi poori nahin hui.');
 }
 function orderPage(o) {
