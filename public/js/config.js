@@ -24,9 +24,15 @@ const SHOP = {
   // Jin pincode par delivery hai, jaise ["110025", "110020"]. Khaali matlab har pincode ka order lein.
   pincodes: [],
 
-  // Checkout mein dikhne wale tareeqe
+  // Checkout mein dikhne wale tareeqe. Online (Razorpay) apne aap judta hai jab server par key lagi ho
   payment: ["Cash, saman milne par", "UPI, saman milne par"],
 
   // Saman wapsi ka asool, apne shabdon mein
   wapsi: "",
+
+  // Zaroori nahin: "Hamare baare mein" aur "Sharten" page par apni baat
+  bareMein: "",
+  sharten: "",
 };
+
+if (typeof module !== "undefined") module.exports = { SHOP };

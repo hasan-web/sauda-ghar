@@ -9,29 +9,16 @@ const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d }
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
 
 /* ---------- saman aur daam ---------- */
-const WAZAN = [250, 500, 1000, 2000, 5000];
-const by = new Map(PRODUCTS.map(p => [p.id, p]));
-const wt = g => g < 1000 ? g + ' g' : g / 1000 + ' kg';
-const cost = (p, g) => p.khula ? p.rate * g / 1000 : p.daam;
+const { WAZAN, by, cost, wt, size, saaf, mob, CHECK, ...H } = hisaab(SHOP, PRODUCTS);
 const mrp = (p, g) => p.mrp ? (p.khula ? p.mrp * g / 1000 : p.mrp) : 0;
 const off = p => p.mrp ? Math.round((1 - (p.khula ? p.rate : p.daam) / p.mrp) * 100) : 0;
 const std = p => p.khula ? 500 : 0;
-const size = (p, g) => p.khula ? wt(g) : p.pack;
 const daam = (p, g) => (mrp(p, g) ? `<s class="mrp"><span class="sr">Purana daam </span>${rs(mrp(p, g))}</s>` : '') + rs(cost(p, g));
 const words = p => [p.naam, p.khoj, (p.tags || []).join(' '), CATEGORIES[p.cat].naam, CATEGORIES[p.cat].khoj].join(' ').toLowerCase();
 
 /* ---------- cart: { "id|gram": kitne } ---------- */
-let cart = {};
-for (const [k, q] of Object.entries(read('sg-cart', {}))) {
-  const [id, g] = k.split('|'), p = by.get(id);
-  if (p && !p.khatam && Number.isInteger(q) && q > 0 && (p.khula ? WAZAN.includes(+g) : +g === 0)) cart[k] = Math.min(q, 99);
-}
-const lines = () => Object.entries(cart).map(([k, q]) => { const [id, g] = k.split('|'), p = by.get(id); return { k, q, p, g: +g, kul: q * cost(p, +g) } });
-const bill = () => {
-  const saman = lines().reduce((a, l) => a + l.kul, 0);
-  const delivery = !saman || saman >= SHOP.muftDeliverySe ? 0 : SHOP.deliveryCharge;
-  return { saman, delivery, kul: saman + delivery };
-};
+let cart = saaf(read('sg-cart', {}));
+const lines = () => H.lines(cart), bill = () => H.bill(cart);
 function change(k, d) {
   const q = Math.min((cart[k] || 0) + d, 99);
   if (q > 0) cart[k] = q; else delete cart[k];
@@ -73,14 +60,14 @@ function home() {
 <section class="rate w"><h2 class="h">Aaj ke rate</h2>${grid(rates)}<a class="all" href="#cat-mewa">Saara mewa ${icon('arrow-right')}</a></section>
 <ul class="grn w"><li>${icon('clipboard-check')}Order se pehle rate saaf</li><li>${icon('scale')}Khula saman, apna wazan</li><li>${icon('package')}Thok aur khudra dono</li><li>${icon('message-circle')}WhatsApp par baat</li></ul>
 <section class="jr w"><h2>Order kaise karein</h2><p>Sirf teen aasaan kadam</p><ol><li><span>${icon('book-open-check')}</span><h3>Chunein</h3><p>Cheez aur wazan pasand karein</p></li><li><span>${icon('message-circle')}</span><h3>WhatsApp par bhejein</h3><p>Pata likhein, order bhej dein</p></li><li><span>${icon('package-check')}</span><h3>Ghar par lein</h3><p>Saman milne par payment karein</p></li></ol></section>
-<section class="pay w"><h2>Payment ke tareeqe</h2><p>${SHOP.payment.map(esc).join(' · ')}</p></section>
+<section class="pay w"><h2>Payment ke tareeqe</h2><p>${SHOP.payment.map(esc).join(' · ')}<span data-online hidden> · Online: UPI, card, netbanking</span></p></section>
 <section class="app w"><div><h2>Dukaan ya hotel ke liye saman chahiye?</h2><p>Apni list aur wazan bhej dein. Thok ka rate hum WhatsApp par batayenge.</p></div><a class="btn alt" href="#thok">Thok rate poochhein</a></section>
 <section class="w"><h2 class="h" style="text-align:center">Mewa pasand karein</h2><div class="row rounds one">${round('daana-', ['kesar', 'kaju', 'akhrot', 'pista', 'badam', 'anjeer', 'khajur'])}</div></section>
 <section class="fb"><img src="${photo('katoriyan')}" alt="Lakdi ki katoriyon mein badam, akhrot, kaju aur pista" loading="lazy"><div><h2>Accha saman, saaf hisaab</h2><p>Khule saman ka rate kilo mein likha hai.</p><p>Delivery ka charge cart mein pehle hi dikhta hai.</p></div></section>`;
 }
 let cur = 0;
 const slide = n => { cur = (n + SLIDES.length) % SLIDES.length; const s = $('#sl'); s.scrollTo({ left: cur * s.clientWidth, behavior: 'smooth' }) };
-function homeReady() { cur = 0; const s = $('#sl'); s.addEventListener('scroll', () => { cur = Math.round(s.scrollLeft / s.clientWidth); $$('[data-dot]').forEach((d, i) => d.setAttribute('aria-current', i === cur)) }) }
+function homeReady() { if (location.protocol.startsWith('http')) api('online').then(j => { const e = $('[data-online]'); if (e) e.hidden = !j.on }, () => {}); cur = 0; const s = $('#sl'); s.addEventListener('scroll', () => { cur = Math.round(s.scrollLeft / s.clientWidth); $$('[data-dot]').forEach((d, i) => d.setAttribute('aria-current', i === cur)) }) }
 
 /* ---------- list aur search ---------- */
 let sort = '', q = '';
@@ -120,21 +107,11 @@ function checkout() {
 <div class="pair">${field('naam', 'Aapka naam', 'autocomplete="name" maxlength="60"', a.naam)}${field('mobile', 'Mobile number', 'type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="20"', a.mobile)}</div>
 ${field('pata', 'Ghar ka poora pata', 'autocomplete="street-address" maxlength="300" placeholder="Makaan number, gali, mohalla, paas ki pehchaan"', a.pata, 1)}
 <div class="pair">${field('shehar', 'Shehar', 'autocomplete="address-level2" maxlength="60"', a.shehar)}${field('pincode', 'Pincode', 'inputmode="numeric" autocomplete="postal-code" maxlength="6"', a.pincode)}</div>
-<fieldset><legend>Payment kaise karenge?</legend><div class="sizes">${SHOP.payment.map((x, i) => `<label><input type="radio" name="payment" value="${i}" ${i ? '' : 'checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Payment kaise karenge?</legend><div class="sizes" id="pay">${SHOP.payment.map((x, i) => `<label><input type="radio" name="payment" value="${i}" ${i ? '' : 'checked'}><span>${esc(x)}</span></label>`).join('')}</div></fieldset>
 ${field('note', 'Dukaan ke liye koi baat (zaroori nahin)', 'maxlength="300"', '', 1)}
-<button class="btn">Order taiyaar karein</button></form>
+<p class="err" id="e-co" role="alert"></p><button class="btn">Order taiyaar karein</button></form>
 <aside class="box sum sticky"><h2>Aapka order</h2>${L.map(l => `<div><span>${esc(l.p.naam)}, ${esc(size(l.p, l.g))} × ${l.q}</span><span>${rs(l.kul)}</span></div>`).join('')}<div class="kul" style="font-size:16px;font-weight:400"><span>Saman</span><span>${rs(b.saman)}</span></div>${summary(b).replace(/^<div>.*?<\/div>/, '')}</aside></div></div>`;
 }
-const digits = t => t.replace(/\D/g, '');
-const mob = t => digits(t).replace(/^(91|0)(?=\d{10}$)/, '');
-const CHECK = {
-  naam: v => v.length > 1 ? '' : 'Apna naam likhein.',
-  mobile: v => /^[6-9]\d{9}$/.test(mob(v)) ? '' : '10 number ka sahi mobile number likhein.',
-  pata: v => v.length > 9 ? '' : 'Poora pata likhein, taake delivery mein dikkat na ho.',
-  shehar: v => v.length > 1 ? '' : 'Shehar ka naam likhein.',
-  pincode: v => !/^[1-9]\d{5}$/.test(v) ? '6 number ka sahi pincode likhein.' : SHOP.pincodes.length && !SHOP.pincodes.includes(v) ? 'Is pincode par abhi delivery nahin hai.' : '',
-  list: v => v.length > 4 ? '' : 'Saman aur wazan likhein.',
-};
 function valid(form) {
   let first;
   for (const e of $$('input,textarea', form)) {
@@ -144,30 +121,63 @@ function valid(form) {
   first?.focus(); return !first;
 }
 const orders = () => read('sg-orders', []);
-function placeOrder(form) {
-  const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()])), b = bill(), d = new Date();
+const api = async (path, body) => {
+  const x = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const j = await x.json(); if (!x.ok) throw Error(j.error); return j;
+};
+async function checkoutReady() {
+  const on = location.protocol.startsWith('http') && await api('online').then(j => j.on, () => false), f = $('#pay');
+  if (on && f) f.insertAdjacentHTML('afterbegin', '<label><input type="radio" name="payment" value="online"><span>Abhi online: UPI, card, netbanking</span></label>');
+}
+const put = o => save('sg-orders', [o, ...orders().filter(x => x.no !== o.no)].sort((a, b) => b.din - a.din).slice(0, 30));
+async function placeOrder(form) {
+  const v = Object.fromEntries([...new FormData(form)].map(([k, x]) => [k, x.trim()])), b = bill(), d = new Date(), online = v.payment === 'online';
   v.mobile = mob(v.mobile);
   const no = `SG${String(d.getFullYear()).slice(2)}${String(d.getMonth() + 1).padStart(2, 0)}${String(d.getDate()).padStart(2, 0)}-${Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, 'X')}`;
-  const L = lines(), text = [`Naya order ${no}`, '', ...L.map((l, i) => `${i + 1}. ${l.p.naam}, ${size(l.p, l.g)} x ${l.q} = ${rs(l.kul)}`), '', `Saman: ${rs(b.saman)}`, `Delivery: ${b.delivery ? rs(b.delivery) : 'Muft'}`, `Kul: ${rs(b.kul)}`, `Payment: ${SHOP.payment[v.payment]}`, '', `Naam: ${v.naam}`, `Mobile: ${v.mobile}`, `Pata: ${v.pata}, ${v.shehar} ${v.pincode}`, ...(v.note ? [`Note: ${v.note}`] : [])].join('\n');
+  const L = lines(), text = [`Naya order ${no}`, '', ...L.map((l, i) => `${i + 1}. ${l.p.naam}, ${size(l.p, l.g)} x ${l.q} = ${rs(l.kul)}`), '', `Saman: ${rs(b.saman)}`, `Delivery: ${b.delivery ? rs(b.delivery) : 'Muft'}`, `Kul: ${rs(b.kul)}`, `Payment: ${online ? 'Online' : SHOP.payment[v.payment]}`, '', `Naam: ${v.naam}`, `Mobile: ${v.mobile}`, `Pata: ${v.pata}, ${v.shehar} ${v.pincode}`, ...(v.note ? [`Note: ${v.note}`] : [])].join('\n');
   save('sg-pata', { naam: v.naam, mobile: v.mobile, pata: v.pata, shehar: v.shehar, pincode: v.pincode });
-  last = { no, din: d.getTime(), kul: b.kul, cart: { ...cart }, text, bheja: false };
-  save('sg-orders', [last, ...orders()].slice(0, 30));
-  location.hash = 'order-' + no;
+  const o = { no, din: d.getTime(), kul: b.kul, cart: { ...cart }, text, bheja: false };
+  if (online) {
+    const btn = $('.btn', form), err = $('#e-co'); err.textContent = ''; btn.disabled = true; btn.textContent = 'Payment khul rahi hai...';
+    try { o.rzp = await api('order', { no, cart, amount: Math.round(b.kul * 100), customer: { naam: v.naam, mobile: v.mobile, pata: v.pata, shehar: v.shehar, pincode: v.pincode, note: v.note } }); o.kaun = { name: v.naam, contact: '+91' + v.mobile } }
+    catch (e) { err.textContent = e instanceof TypeError ? 'Internet nahin chal raha. Dobara koshish karein.' : e.message; btn.disabled = false; btn.textContent = 'Order taiyaar karein'; return }
+  }
+  last = o; put(o); location.hash = 'order-' + no;
+  if (online) pay(o);
 }
 let last;
 const findOrder = no => orders().find(o => o.no === no) || (last?.no === no ? last : null);
+const emptyIfSame = o => { if (JSON.stringify(o.cart) === JSON.stringify(cart)) { cart = {}; save('sg-cart', cart); count() } };
+
+/* online payment */
+const script = () => window.Razorpay ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = 'https://checkout.razorpay.com/v1/checkout.js'; e.onload = ok; e.onerror = () => { e.remove(); no() }; document.head.append(e) });
+async function pay(o) {
+  try { await script() } catch { return say('Payment page nahin khula. Internet dekh kar dobara koshish karein.') }
+  new Razorpay({
+    key: o.rzp.key, order_id: o.rzp.id, amount: o.rzp.amount, currency: 'INR', name: SHOP.naam, description: 'Order ' + o.no, prefill: o.kaun, theme: { color: '#8b1a1a' },
+    handler: x => check(o.no, { payment: x.razorpay_payment_id, signature: x.razorpay_signature }),
+    modal: { ondismiss: () => check(o.no) },
+  }).open();
+}
+async function check(no, proof, tell = true) {
+  const o = findOrder(no); if (!o?.rzp || o.paid) return;
+  let r; try { r = await api('check', { order: o.rzp.id, ...proof }) } catch { if (tell) say('Payment ki khabar abhi nahin mili. Thodi der baad check karein.'); return }
+  if (r.paid) { o.paid = true; o.text = o.text.replace('Payment: Online', `Payment: Online ho gayi, Razorpay ${proof?.payment || o.rzp.id}`); last = o; put(o); emptyIfSame(o); if (location.hash === '#order-' + no) route() }
+  else if (tell) say('Payment abhi poori nahin hui.');
+}
 function orderPage(o) {
-  return `<div class="page w">${crumb(['Mere orders', '#orders'], [o.no])}<div class="txt"><h1>${o.bheja ? 'Order ' + esc(o.no) : 'Bas ek kadam aur'}</h1><p>${o.bheja ? 'Dukaan se WhatsApp par jawab aane par order pakka hoga. Message nahin gaya ho to dobara bhej sakte hain.' : 'Aapka order taiyaar hai, magar abhi dukaan tak nahin pahuncha. Neeche wala message bhejein.'}</p>${bhejo(o.text, `data-sent="${esc(o.no)}"`)}</div></div>`;
+  const c = crumb(['Mere orders', '#orders'], [o.no]);
+  if (o.rzp && !o.paid) return `<div class="page w">${c}<div class="txt"><h1>Payment baaki hai</h1><p>Order ${esc(o.no)}, kul ${rs(o.kul)}. Payment hone ke baad hi order dukaan ko jayega.</p><p>Paise kat gaye hain to dobara payment na karein, pehle check karein.</p><p class="acts"><button class="btn" data-pay="${esc(o.no)}">Payment karein</button><button class="btn alt" data-check="${esc(o.no)}">Payment check karein</button></p></div></div>`;
+  return `<div class="page w">${c}<div class="txt"><h1>${o.paid ? 'Payment mil gayi, shukriya!' : o.bheja ? 'Order ' + esc(o.no) : 'Bas ek kadam aur'}</h1><p>${o.paid ? `${rs(o.kul)} mil gaye. Ab yeh message dukaan ko bhej dein, taake delivery ka waqt tay ho sake.` : o.bheja ? 'Dukaan se WhatsApp par jawab aane par order pakka hoga. Message nahin gaya ho to dobara bhej sakte hain.' : 'Aapka order taiyaar hai, magar abhi dukaan tak nahin pahuncha. Neeche wala message bhejein.'}</p>${bhejo(o.text, `data-sent="${esc(o.no)}"`)}</div></div>`;
 }
 function sent(no) {
   const o = findOrder(no); if (!o || o.bheja) return;
-  o.bheja = true; save('sg-orders', orders().map(x => x.no === no ? o : x));
-  if (JSON.stringify(o.cart) === JSON.stringify(cart)) { cart = {}; save('sg-cart', cart); count() }
+  o.bheja = true; put(o); emptyIfSame(o);
   setTimeout(() => { if (location.hash === '#order-' + no) $('.page h1').textContent = 'Shukriya! Order ' + no }, 300);
 }
 function ordersPage() {
   const O = orders();
-  return `<div class="page w">${crumb(['Mere orders'])}<h1>Mere orders</h1>${O.length ? `<div class="txt">${O.map(o => `<article class="box ord"><header><h2>${esc(o.no)}</h2><b>${rs(o.kul)}</b></header><p>${new Date(o.din).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}, ${Object.values(o.cart).reduce((a, n) => a + n, 0)} cheezein. ${o.bheja ? 'Message banaya ja chuka hai.' : '<strong>Abhi bheja nahin.</strong>'}</p><div class="acts"><a class="btn alt" href="#order-${esc(o.no)}">Order kholein</a><button class="btn" data-again="${esc(o.no)}">Phir se mangwayein</button></div></article>`).join('')}<p>Yeh list sirf isi phone ya computer par dikhti hai.</p></div>` : `<div class="empty"><p>Abhi tak koi order nahin.</p><a class="btn" href="#cat-sab">Saman dekhein</a></div>`}</div>`;
+  return `<div class="page w">${crumb(['Mere orders'])}<h1>Mere orders</h1>${O.length ? `<div class="txt">${O.map(o => `<article class="box ord"><header><h2>${esc(o.no)}</h2><b>${rs(o.kul)}</b></header><p>${new Date(o.din).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}, ${Object.values(o.cart).reduce((a, n) => a + n, 0)} cheezein. ${o.paid ? 'Online payment ho gayi.' : o.rzp ? '<strong>Payment baaki hai.</strong>' : o.bheja ? 'Message banaya ja chuka hai.' : '<strong>Abhi bheja nahin.</strong>'}</p><div class="acts"><a class="btn alt" href="#order-${esc(o.no)}">Order kholein</a><button class="btn" data-again="${esc(o.no)}">Phir se mangwayein</button></div></article>`).join('')}<p>Yeh list sirf isi phone ya computer par dikhti hai.</p></div>` : `<div class="empty"><p>Abhi tak koi order nahin.</p><a class="btn" href="#cat-sab">Saman dekhein</a></div>`}</div>`;
 }
 
 /* ---------- thok aur jaankari ---------- */
@@ -177,7 +187,9 @@ const INFO = {
   sampark: ['Sampark', () => contact().map(([n, v]) => `<h2>${n}</h2><p>${esc(v)}</p>`).join('') || '<p>Dukaan ki jaankari jald yahan aayegi.</p>'],
   delivery: ['Delivery', () => `<p>${rs(SHOP.muftDeliverySe)} ya us se upar ke order par delivery muft hai. Us se kam par ${rs(SHOP.deliveryCharge)} lagte hain.</p>${SHOP.kamSeKamOrder ? `<p>Kam se kam order ${rs(SHOP.kamSeKamOrder)} ka hota hai.</p>` : ''}<p>${SHOP.pincodes.length ? 'Hum in pincode par delivery karte hain: ' + SHOP.pincodes.map(esc).join(', ') + '.' : 'Aapke ilaqe mein delivery aur uska waqt hum WhatsApp par pakka karenge.'}</p>`],
   wapsi: ['Saman wapsi', () => `<p>${esc(SHOP.wapsi) || 'Wapsi ke asool jald yahan aayenge. Tab tak order se pehle dukaan se poochh lein.'}</p>`],
-  privacy: ['Privacy', () => `<p>Aapka cart, pata aur purane orders sirf aapke phone ya computer ke browser mein rehte hain. Yeh website unhe kisi server par save nahin karti.</p><p>Jab aap order WhatsApp par bhejte hain, tab aapka naam, mobile, pata aur order dukaan ko WhatsApp ke zariye milta hai.</p><p>Website ke akshar (fonts) Google se aate hain, isliye aapka browser Google se judta hai.</p><h2>Apni jaankari mitayein</h2><p>Is browser se cart, pata aur orders hatane ke liye button dabayein.</p><p><button class="btn alt" data-wipe>Meri jaankari mitayein</button></p>`],
+  hum: ['Hamare baare mein', () => `<p>${esc(SHOP.bareMein) || `${esc(SHOP.naam)} kirana aur supermarket hai. Mewa, masala, atta, chawal, tel, nashta aur ghar ka saman thok aur khudra dono mein milta hai.`}</p>`],
+  sharten: ['Sharten', () => `<p>Website par likhe daam rupaye mein hain aur badal sakte hain. Aapke order par wahi daam lagega jo order karte waqt dikha.</p><p>Cash ya UPI wala order tab pakka hota hai jab dukaan WhatsApp par haan kare. Online payment Razorpay ke zariye hoti hai.</p><p>Delivery ke charge <a class="link" href="#delivery">Delivery</a> par aur wapsi ke asool <a class="link" href="#wapsi">Saman wapsi</a> par hain.</p>${SHOP.sharten ? `<p>${esc(SHOP.sharten)}</p>` : ''}`],
+  privacy: ['Privacy', () => `<p>Aapka cart, pata aur purane orders sirf aapke phone ya computer ke browser mein rehte hain. Yeh website unhe kisi server par save nahin karti.</p><p>Jab aap order WhatsApp par bhejte hain, tab aapka naam, mobile, pata aur order dukaan ko WhatsApp ke zariye milta hai.</p><p>Online payment Razorpay ke zariye hoti hai. Us waqt aapka naam, mobile, pata aur order Razorpay ko bhi jaata hai. Card ya bank ki jaankari hamare paas nahin aati.</p><p>Website ke akshar (fonts) Google se aate hain, isliye aapka browser Google se judta hai.</p><h2>Apni jaankari mitayein</h2><p>Is browser se cart, pata aur orders hatane ke liye button dabayein.</p><p><button class="btn alt" data-wipe>Meri jaankari mitayein</button></p>`],
 };
 const info = ([h, f]) => `<div class="page w">${crumb([h])}<div class="txt"><h1>${h}</h1>${f()}</div></div>`;
 
@@ -197,7 +209,7 @@ function route(focus = true) {
   else if (r === 'thok') { t = 'Thok order'; h = thok() }
   else if (Object.hasOwn(INFO, r)) { t = INFO[r][0]; h = info(INFO[r]) }
   else h = home();
-  const m = $('#main'); m.innerHTML = h; if ($('#sl')) homeReady();
+  const m = $('#main'); m.innerHTML = h; if ($('#sl')) homeReady(); if ($('#co')) checkoutReady(); if (o?.rzp && !o.paid) check(o.no, null, false);
   const on = $('.chips [aria-current]'); if (on) on.parentElement.scrollLeft = on.offsetLeft - on.parentElement.offsetLeft - 16;
   document.title = (t ? t + ' | ' : '') + SHOP.naam + (t ? '' : ' kirana aur supermarket');
   $$('.head nav a').forEach(a => a.getAttribute('href') === '#' + r ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
@@ -217,6 +229,8 @@ document.addEventListener('click', e => {
   if (d.rm) { change(d.rm, -99); route(false); $('#main').focus({ preventScroll: true }) }
   if (d.qty) { qty = Math.max(1, Math.min(99, qty + +d.qty)); $('#qty').textContent = qty }
   if (d.put) { change(d.put + '|' + pick, qty); const s = $(`[data-buy="${d.put}|${pick}"]`); if (s) s.innerHTML = buy(by.get(d.put), pick); say(`${by.get(d.put).naam}, ${size(by.get(d.put), pick)} × ${qty} cart mein aa gaya`) }
+  if (d.pay) pay(findOrder(d.pay));
+  if (d.check) check(d.check);
   if (d.slide) slide(cur + +d.slide);
   if (d.dot) slide(+d.dot);
   if ('copy' in d) { const m = $('.msg'); (navigator.clipboard?.writeText(m.textContent) ?? Promise.reject()).then(() => { say('Message copy ho gaya'); if (d.sent) sent(d.sent) }, () => { getSelection().selectAllChildren(m); say('Copy nahin hua. Message chun liya hai, khud copy karein.') }) }

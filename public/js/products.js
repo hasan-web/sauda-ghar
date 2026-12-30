@@ -122,3 +122,5 @@ const PRODUCTS = [
   { id: "johnsons-baby-soap", naam: "Johnson's baby soap", cat: "baby", pack: "75 g", daam: 58, mrp: 62 },
   { id: "cerelac-wheat", naam: "Cerelac wheat", cat: "baby", pack: "300 g", daam: 219, mrp: 230 },
 ];
+
+if (typeof module !== "undefined") module.exports = { CATEGORIES, PRODUCTS };
