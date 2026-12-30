@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi-Latn">
 <head>
 <meta charset="utf-8">
 <title>Saudaghar store mockups</title>
-<meta name="claude:search" content="Three clickable homepage mockups for Saudaghar, an Indian kirana and dry fruit store, switched with tabs. Thali is a pomegranate and marigold festive shop with a gift box builder, Khata is a blue and yellow daily grocery with a ledger basket, Barni is a deep green shelf of glass jars. Search, pack sizes and basket work.">
+<meta name="claude:search" content="Three clickable homepage mockups for Saudaghar, an Indian kirana and supermarket website, switched with tabs and written in Roman Hindi and Urdu. Thaila is a red and marigold family supermarket with a build-your-own vegetable crate, Khata is a blue and yellow corner shop with a ledger basket, Rack is a dark green store with meal lists and a daily milk plan. Search, pack sizes and basket work.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Marcellus&family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
@@ -59,6 +59,7 @@ svg:not(svg svg){display:block;width:100%;height:auto}
 .sel{height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);padding:0 8px;font-size:16px;width:100%;margin-bottom:10px}
 .step{display:inline-flex;align-items:center;border-radius:var(--r);background:var(--act);color:var(--acti);font-weight:700}
 .step button{width:40px;font-size:20px}.step b{min-width:20px;text-align:center}
+.more{grid-column:1/-1;text-align:center}.b .grid .more .btn{padding:0 20px}
 .none{grid-column:1/-1;padding:32px 0;font-size:18px}
 .foot{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:28px}
 .foot h3{font-size:16px;margin-bottom:4px}
@@ -83,12 +84,12 @@ dialog::backdrop{background:#0008}
 .a{--bg:#fff;--ink:#3a0718;--mute:#7b4a58;--line:#e2c6ce;--act:#8e1238;--acti:#fff;--focus:#f5a800;--r:99px;--disp:"Rozha One",serif;--body:Mukta,sans-serif}
 .a .top{background:#8e1238;color:#fff;padding-block:14px}
 .a .hero{background:#f9b115;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden;gap:24px}
-.a .hero>div{padding-block:48px}
+.a .hero>div{padding-block:36px}
 .a .hero p{font-size:18px;max-width:40ch;margin:18px 0 26px}
-.a .hero svg{width:122%;margin:-5% 0 -14%}
-.a .cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
-.a .cats button{font-size:17px;font-weight:600;line-height:1.3}
-.a .cats svg{margin-bottom:10px;transition:rotate .5s}.a .cats button:hover svg{rotate:14deg}
+.a .hero svg{max-width:600px;margin:auto}
+.a .cats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:16px}
+.a .cats button{font-size:16px;font-weight:600;line-height:1.25;display:flex;flex-direction:column}.a .cats span{background:#fdeecb;border-radius:50%;aspect-ratio:1;display:grid;place-items:center;padding:17%;margin-bottom:10px;width:100%}.a .cats button:nth-child(even) span{background:#f6dbe2}
+.a .cats button:hover span{background:#f9b115}
 .a .card .pic{background:#fdeecb;border-radius:50% 50% 14px 14px;padding:12% 12% 9%;margin-bottom:14px}
 .a .card:nth-child(4n+2) .pic{background:#f6dbe2}.a .card:nth-child(4n+3) .pic{background:#e6ecc9}.a .card:nth-child(4n) .pic{background:#fbd9bd}
 .a .gift{background:#8e1238;color:#fff;--focus:#f9b115}
@@ -112,13 +113,13 @@ dialog::backdrop{background:#0008}
 .b .top .logo{color:#c4122a}
 .b .hero{background:#1f3fc4;color:#fff;overflow:hidden}
 .b .hero .t{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;padding-block:32px 24px}
-.b .hero p{max-width:44ch;font-size:17px}
+.b .hero p{margin-top:8px;max-width:52ch;font-size:17px}
 .b .hero .t .btn{background:#ffd21f;color:#14204f}
 #b-front>svg{width:max(820px,min(100%,1240px));margin-left:50%;translate:-50%}
 .b .main{display:grid;grid-template-columns:180px minmax(0,1fr) 320px;gap:28px;align-items:start}
 .b .aisle{position:sticky;top:16px}
 .b .aisle button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:5px 8px;border-radius:8px;font-weight:500;line-height:1.2}
-.b .aisle svg{width:40px;flex:none}
+.b .aisle svg{width:36px;flex:none}
 .b .aisle button[aria-pressed=true]{background:#ffd21f;font-weight:700}
 .b .main h2{font-size:28px;margin-bottom:16px}
 .b .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -148,13 +149,11 @@ dialog::backdrop{background:#0008}
 /* C: Barni */
 .c{--bg:#fff;--ink:#10362a;--mute:#51695f;--line:#c3d2c4;--act:#f26b1d;--acti:#1b0d03;--focus:#f26b1d;--r:3px;--disp:Marcellus,serif;--body:Figtree,Mukta,sans-serif}
 .c .top{background:#10362a;color:#fff;padding-block:18px}
-.c .top .find{flex:0 1 260px;margin-left:auto}
+.c .top .find{flex:0 1 310px;margin-left:auto}
 .c .hero{background:#10362a;color:#fff}
 .c .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:20px 32px}
 .c .big{max-width:400px;margin:auto;width:86%}
 .c .hero p{font-size:17px;max-width:46ch;margin:14px 0 20px;color:#dfe9d2}
-.c .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 32px;margin-bottom:22px}
-.c .facts small{display:block;font-size:14px;color:#b9ccb0}
 .c .hero .chips{margin-bottom:20px}
 .c .hero .chips button{border-color:#5b7c6b}.c .hero .chips button[aria-pressed=true]{background:#dbe7b4;color:#10362a;border-color:#dbe7b4}
 .c .hero .pay{display:flex;align-items:center;gap:22px;font:400 34px var(--disp)}
@@ -164,17 +163,20 @@ dialog::backdrop{background:#0008}
 .c .shelf svg{transition:translate .2s}.c .shelf button:hover svg,.c .shelf [aria-pressed=true] svg{translate:0 -8px}
 .c .shelf button[aria-pressed=true] span{text-decoration:underline;text-decoration-color:#f26b1d;text-decoration-thickness:3px;text-underline-offset:4px}
 .c .shelf button span{order:-1}
-.c .card .pic{background:#eaf0d5;padding:22px 24% 0;margin-bottom:14px;width:100%}
+.c .card .pic{background:#eaf0d5;padding:22px 19% 0;margin-bottom:14px;width:100%}
 .c .card:nth-child(3n+2) .pic{background:#dbe7b4}
 .c .card h3{font:400 21px/1.2 var(--disp)}
-.c .grade{background:#dbe7b4}
-.c .grade .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
-.c .grade article>b{font:400 38px/1 var(--disp);display:block;margin:14px 0 4px}
-.c .grade article svg{background:#10362a}
+.c .meals{background:#dbe7b4}
+.c .meals .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.c .meals article{background:#fff;padding:0 20px 20px;display:flex;flex-direction:column}
+.c .pile{display:flex;align-items:end;background:#10362a;margin:0 -20px 18px;padding:22px 16px 0;border-bottom:10px solid #8a5a2c}.c .pile svg{flex:1}
+.c .meals h3{font:400 25px/1.2 var(--disp)}.c .ing{color:var(--mute);font-size:15px;margin:10px 0 18px}
+.c .meals .pay{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700}.c .pay .btn{font-size:16px}
+.c .milk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px 64px;align-items:center}
+.c .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:24px}.c .days button{font-size:14px;font-weight:600}
+.c .days button[aria-pressed=false]{color:var(--mute);font-weight:400}
+.c .milk .pay{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}.c .milk .pay span{font:400 32px var(--disp);margin-left:auto}.c .milk small{font:15px var(--body)}
 .c .lead{max-width:60ch;margin-top:12px;font-size:17px}
-.c .orig button{display:grid;grid-template-columns:84px 1fr 1.4fr auto;gap:20px;width:100%;text-align:left;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-.c .orig b{font:400 25px/1.2 var(--disp)}.c .orig button:hover{background:#eaf0d5}
-.c .orig em{font-style:normal;font-weight:600;color:#a83f05;padding-right:8px}
 .c footer{background:#10362a;color:#fff}
 
 .fab{display:none}
@@ -183,20 +185,20 @@ dialog::backdrop{background:#0008}
  .b .aisle{position:static;display:flex;overflow-x:auto;gap:4px}.b .aisle button{width:auto;flex:none;padding-right:14px}
  .b .fab{display:flex;position:sticky;bottom:12px;z-index:2;margin:0 16px;background:#c4122a;color:#fff;width:calc(100% - 32px);justify-content:space-between}
 }
-@media(max-width:900px){.nav{order:5;width:100%}.grid,.b .packs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:1fr 1fr}.a .cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.tabs small{display:none}.c .meals .in,.c .milk{grid-template-columns:minmax(0,1fr)}.nav{order:5;width:100%}.grid,.b .packs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:1fr 1fr}.a .cats{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:640px){
  .tabs span,.tabs small{display:none}.tabs button{flex:1}
  .find,.c .top .find{order:4;flex:1 0 100%}.head .btn{margin-left:auto}
  .a .hero,.a .gift .in,.a .bulk .in,.c .hero .in{grid-template-columns:minmax(0,1fr)}
- .a .hero>div{padding-block:32px 0}.a .hero svg{width:116%;margin:0 0 -22% -8%}
- .b .packs .grid,.c .grade .in{grid-template-columns:minmax(0,1fr)}
+ .a .hero>div{padding-block:32px 0}.a .hero svg{max-width:600px;margin:auto}
+ .b .packs .grid,.c .meals .in,.c .milk{grid-template-columns:minmax(0,1fr)}
  .c .big{width:56%}
  .b .main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{font-size:26px}.b .top .logo{font-size:22px}
  .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{flex:none}.b .hero p{margin-top:8px}
  .card .buy .btn,.card .buy .step{width:100%;justify-content:space-between}.card .buy .btn{justify-content:center}
- .c .card .pic{padding-inline:18%}
- .c .orig button{grid-template-columns:60px 1fr auto;gap:4px 14px}.c .orig span{grid-column:2/-1;grid-row:2}.c .orig svg{grid-row:1/3}
-}
+ .c .card .pic{padding-inline:12%}
+ [data-chips]{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:4px 16px;scrollbar-width:none}[data-chips] button{flex:none}
+ }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -205,8 +207,6 @@ dialog::backdrop{background:#0008}
 <linearGradient id="gAl" x2="0" y2="1"><stop stop-color="#c8813f"/><stop offset="1" stop-color="#8a4a1d"/></linearGradient>
 <linearGradient id="gCa" x2="0" y2="1"><stop stop-color="#fbeccb"/><stop offset="1" stop-color="#e2be85"/></linearGradient>
 <linearGradient id="gAn" x2="0" y2="1"><stop stop-color="#dcae6c"/><stop offset="1" stop-color="#a8713a"/></linearGradient>
-<linearGradient id="gDa" x2="0" y2="1"><stop stop-color="#8a4326"/><stop offset="1" stop-color="#3f160c"/></linearGradient>
-<linearGradient id="gWa" x2="0" y2="1"><stop stop-color="#deb27a"/><stop offset="1" stop-color="#a87440"/></linearGradient>
 <linearGradient id="gEl" x2="0" y2="1"><stop stop-color="#b5cc74"/><stop offset="1" stop-color="#6f8f3a"/></linearGradient>
 <radialGradient id="gBr" cx=".35" cy=".3" r=".9"><stop stop-color="#ffe9a6"/><stop offset=".5" stop-color="#d99a2b"/><stop offset="1" stop-color="#8f5a10"/></radialGradient>
 <radialGradient id="gSt" cx=".35" cy=".3" r=".9"><stop stop-color="#fff"/><stop offset=".6" stop-color="#c5ccd8"/><stop offset="1" stop-color="#7f8899"/></radialGradient>
@@ -215,14 +215,9 @@ dialog::backdrop{background:#0008}
 <radialGradient id="gPw" cx=".42" cy=".36" r=".7"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
 <g id="almond"><path d="M2-15C13-8 14 12 2 19-11 13-11-7 2-15Z" fill="#0004"/><path d="M0-18C12-10 12 10 0 17-12 10-12-10 0-18Z" fill="url(#gAl)"/><path d="M0-13V12M-5-7Q-7 2-4 10M5-7Q7 2 4 10" fill="none" stroke="#6d3512" stroke-width="1" opacity=".7"/></g>
 <g id="cashew"><path d="M-14-6C-14 16 16 17 17-3 17-11 6-12 6-4 6 3-3 3-4-5-5-15-14-14-14-6Z" fill="#0004" transform="translate(2 3)"/><path d="M-14-6C-14 16 16 17 17-3 17-11 6-12 6-4 6 3-3 3-4-5-5-15-14-14-14-6Z" fill="url(#gCa)"/><path d="M-10-5C-9 10 11 11 13-3" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
-<g id="pista"><ellipse cx="2" cy="3" rx="10" ry="15" fill="#0004"/><ellipse rx="10" ry="15" fill="#ecd6a8"/><path d="M0-14C7-6 7 8 0 14-4 6-4-6 0-14Z" fill="#7d9b38"/><path d="M1-9C4-4 4 5 1 9" stroke="#c2d67c" stroke-width="2" fill="none"/><path d="M-7-7Q-9 1-5 9" stroke="#fff8e4" stroke-width="2" fill="none"/></g>
-<g id="walnut"><circle cx="2" cy="3" r="17" fill="#0004"/><path d="M0-17C9-20 18-11 16-2 19 7 11 17 0 16-11 17-19 7-16-2-18-11-9-20 0-17Z" fill="url(#gWa)"/><path d="M0-16V15M-4-12Q-13-8-7-3T-9 9M4-12Q13-8 7-3T9 9M-14 0Q-9 2-5 8M14 0Q9 2 5 8" fill="none" stroke="#7b4d22" stroke-width="1.8" stroke-linecap="round"/></g>
 <g id="anjeer"><circle cx="2" cy="4" r="20" fill="#0005"/><path d="M0-20C12-22 21-10 20 1 20 13 11 21-1 20-13 21-21 11-20-1-20-12-11-21 0-20Z" fill="url(#gAn)"/><path d="M0-5L-3-18M3-4L13-14M5 0L19 2M4 4L12 15M0 5L-2 18M-4 3L-14 12M-5-1L-19-4M-3-4L-12-14" stroke="#7d4e22" stroke-width="1.5" opacity=".65"/><circle r="5" fill="#6d3f19"/><circle cx="1" cy="1" r="2.5" fill="#371c08"/><path d="M-13-10Q-6-17 3-16" stroke="#f6d9a4" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/></g>
 <g id="raisin"><ellipse cx="1" cy="2" rx="11" ry="7.5" fill="#0004"/><ellipse rx="11" ry="7.5" fill="#b9a03c"/><path d="M-8-2Q0-6 8-2M-8 2Q0-1 8 3" stroke="#7c6718" stroke-width="1.2" fill="none"/><path d="M-5-4Q0-6 4-4" stroke="#f0e096" stroke-width="1.6" fill="none"/></g>
-<g id="date"><ellipse cx="2" cy="3" rx="11" ry="20" fill="#0005"/><ellipse rx="11" ry="20" fill="url(#gDa)"/><path d="M-4-14Q-8 0-4 13M3-15Q6 0 3 15" stroke="#2b0c05" stroke-width="1.2" fill="none"/><path d="M-6-9Q-8-2-7 4" stroke="#d98d64" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
 <g id="elaichi"><path d="M2-11C9-5 9 7 2 14-5 7-5-5 2-11Z" fill="#0004"/><path d="M0-15L2-12C8-5 8 6 0 13-8 6-8-5-2-12Z" fill="url(#gEl)"/><path d="M0-11V11M-4-6Q-5 1-3 8M4-6Q5 1 3 8" stroke="#506d22" fill="none"/></g>
-<g id="kesar" fill="none" stroke-linecap="round"><path d="M-18 6Q-4-10 18 2" stroke="#6b0b05" stroke-width="3"/><path d="M-18 5Q-4-11 14 0" stroke="#d3280d" stroke-width="2.4"/><path d="M10-1L19 1M10-1L18-5" stroke="#f0571b" stroke-width="2.4"/></g>
-<g id="pepper"><circle cx="1" cy="1.6" r="6" fill="#0006"/><circle r="6" fill="#3d332d"/><path d="M-4-1Q0-5 3-1T0 4" stroke="#8b7a6c" fill="none"/></g>
 <g id="chilli"><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#0004" transform="translate(1 3)"/><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#bd1a14"/><path d="M-12 0Q2 1 12-3" stroke="#f0735b" stroke-width="1.6" fill="none"/><path d="M-16 0L-24-4" stroke="#6c7a2a" stroke-width="3" stroke-linecap="round"/></g>
 <g id="rajma"><path d="M-10-3C-10 11 11 11 11-2 10-9 4-8 2-4 0-1-2-2-3-5-5-10-10-9-10-3Z" fill="#7c1f22"/><path d="M-7-3Q-6-6-4-5M6-4Q9-5 9-1" stroke="#dc8f8a" stroke-width="1.6" fill="none"/></g>
 <g id="chana"><circle cx="1" cy="2" r="8" fill="#0003"/><path d="M0-10L4-7A8 8 0 1 1-4-7Z" fill="#e3b86a"/><path d="M0-7V2" stroke="#a9762c"/><circle cx="-3" cy="-1" r="2" fill="#fbe3ad"/></g>
@@ -231,82 +226,122 @@ dialog::backdrop{background:#0008}
 <g id="moong"><ellipse cx=".8" cy="1.4" rx="5.5" ry="4.4" fill="#0003"/><ellipse rx="5.5" ry="4.4" fill="#6d8a2c"/><path d="M-2-1H2" stroke="#eef3cf" stroke-width="1.4"/></g>
 <g id="rice"><ellipse cx=".7" cy="1.3" rx="11" ry="2.5" fill="#0003"/><ellipse rx="11" ry="2.5" fill="#fdf8ea"/><path d="M-7 .4H7" stroke="#dccda4" stroke-width=".8"/></g>
 <g id="gur"><path d="M-14-8L6-14 16-3 13 12-7 15-16 4Z" fill="#a85a17"/><path d="M-14-8L6-14 16-3-3 1Z" fill="#dd9440"/><path d="M-3 1L16-3 13 12-7 15Z" fill="#8a430c"/></g>
+<radialGradient id="gTo" cx=".35" cy=".3" r=".8"><stop stop-color="#ff7a55"/><stop offset="1" stop-color="#c81e12"/></radialGradient>
+<radialGradient id="gAp" cx=".35" cy=".3" r=".85"><stop stop-color="#e8453c"/><stop offset="1" stop-color="#8e0f1c"/></radialGradient>
+<radialGradient id="gOn" cx=".35" cy=".3" r=".85"><stop stop-color="#d9809b"/><stop offset="1" stop-color="#8a2a50"/></radialGradient>
+<radialGradient id="gPo" cx=".35" cy=".3" r=".85"><stop stop-color="#e3bf83"/><stop offset="1" stop-color="#a87a3f"/></radialGradient>
+<radialGradient id="gLe" cx=".35" cy=".3" r=".85"><stop stop-color="#fff07a"/><stop offset="1" stop-color="#dfb90f"/></radialGradient>
+<radialGradient id="gEg" cx=".35" cy=".3" r=".9"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#e0c7a3"/></radialGradient>
+<g id="tamatar"><circle cx="2" cy="4" r="18" fill="#0004"/><circle r="18" fill="url(#gTo)"/><path d="M0 0L-3-9 2-3 9-7 4 0 10 5 2 3 0 11-3 3-10 5-5-1-10-6Z" fill="#4b7d2a"/></g>
+<g id="seb"><circle cx="2" cy="4" r="18" fill="#0004"/><path d="M0-14C7-20 19-15 18-1 17 12 8 19 0 16-8 19-17 12-18-1-19-15-7-20 0-14Z" fill="url(#gAp)"/><path d="M0-12Q1-19 5-22" stroke="#5d3412" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M-12-7Q-10-12-6-12" stroke="#ffb5a5" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g id="pyaaz"><circle cx="2" cy="4" r="17" fill="#0004"/><path d="M0-23L4-15C14-13 19-5 17 4 14 14 6 17 0 17-6 17-14 14-17 4-19-5-14-13-4-15Z" fill="url(#gOn)"/><path d="M0-17V16M-3-14Q-14 0-5 15M3-14Q14 0 5 15" stroke="#6b1b3b" fill="none" opacity=".6"/></g>
+<g id="aloo"><path d="M-18-6C-14-18 8-18 17-8 24 2 14 17-1 16-16 16-23 6-18-6Z" fill="#0004" transform="translate(2 4)"/><path d="M-18-6C-14-18 8-18 17-8 24 2 14 17-1 16-16 16-23 6-18-6Z" fill="url(#gPo)"/><path d="M-9-5h3M5-8h3M8 5h3M-4 7h3" stroke="#7d5526" stroke-width="2" stroke-linecap="round"/></g>
+<g id="nimbu"><ellipse cx="2" cy="3" rx="15" ry="12" fill="#0004"/><path d="M-19 0C-13-3-11-12 0-12 11-12 13-3 19 0 13 3 11 12 0 12-11 12-13 3-19 0Z" fill="url(#gLe)"/></g>
+<g id="gajar"><path d="M-22-7C-10-12 10-6 26 2 10 9-10 12-22 7Z" fill="#0004" transform="translate(1 3)"/><path d="M-22-7C-10-12 10-6 26 2 10 9-10 12-22 7Z" fill="#ee7420"/><path d="M-12-7L-10-1M0-6L1 0M-6 8L-5 3M9-2L9 3" stroke="#b84c0a" stroke-width="1.5"/><path d="M-21 0L-33-7M-21 0L-35 0M-21 0L-32 7" stroke="#4b7d2a" stroke-width="4" stroke-linecap="round"/></g>
+<g id="kela"><path d="M-24-10C-16 10 10 16 27-2L24-7C10 3-8 0-18-14Z" fill="#0004" transform="translate(1 4)"/><path d="M-24-10C-16 10 10 16 27-2L24-7C10 3-8 0-18-14Z" fill="#ffd43b"/><path d="M-20-9C-10 5 8 9 25-4" stroke="#d39a12" stroke-width="1.6" fill="none"/><path d="M-24-10L-18-14-22-19-26-16ZM24-7L27-2 30-6Z" fill="#6b4a17"/></g>
+<g id="hmirch"><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#0004" transform="translate(1 3)"/><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#4d8c26"/><path d="M-12 0Q2 1 12-3" stroke="#b2d873" stroke-width="1.6" fill="none"/></g>
+<g id="anda"><path d="M2-13C11-13 16 0 14 8 11 20-7 20-10 8-12 0-7-13 2-13Z" fill="#0003"/><path d="M0-17C9-17 14-3 13 4 11 17-11 17-13 4-14-3-9-17 0-17Z" fill="url(#gEg)"/></g>
+<g id="chai"><ellipse rx="3.6" ry="2.6" fill="#2b160b"/><path d="M-2-1H2" stroke="#a0673a" stroke-width="1"/></g>
 </defs></svg>
 
 <div class="tabs" role="tablist" aria-label="Mockups"><span>Saudaghar mockups</span>
-<button role="tab" id="t-thali" aria-controls="thali">Thali <small>festive dry fruits</small></button>
-<button role="tab" id="t-khata" aria-controls="khata">Khata <small>daily kirana</small></button>
-<button role="tab" id="t-barni" aria-controls="barni">Barni <small>premium pantry</small></button></div>
+<button role="tab" id="t-thaila" aria-controls="thaila">Thaila <small>family supermarket</small></button>
+<button role="tab" id="t-khata" aria-controls="khata">Khata <small>mohalla kirana</small></button>
+<button role="tab" id="t-rack" aria-controls="rack">Rack <small>modern supermarket</small></button></div>
 
 <!-- A -->
-<div class="shop a" id="thali" role="tabpanel" aria-labelledby="t-thali">
-<header class="top w head"><div class="logo">Saudaghar</div><label class="find" data-find></label><button class="btn" style="background:#f9b115;color:#3a0718" data-cart>Basket <b data-count>0</b></button>
-<nav class="nav" aria-label="Thali"><button data-go="a-shop" data-cat="dry">Dry fruits</button><button data-go="a-shop" data-cat="spice">Whole spices</button><button data-go="a-gift">Gift boxes</button><button data-go="a-bulk">Bulk orders</button></nav></header>
-<section class="hero w"><div><h1>Dry fruits worth serving to guests</h1><p>Afghani anjeer, Kashmiri walnuts, Kerala cashews and the masalas that go with them. Packed to order, from 100 g.</p><button class="btn" data-go="a-shop">Shop dry fruits</button></div><div id="a-thali" style="padding:0"></div></section>
+<div class="shop a" id="thaila" role="tabpanel" aria-labelledby="t-thaila">
+<header class="top w head"><div class="logo">Saudaghar</div><label class="find" data-find></label><button class="btn" style="background:#f9b115;color:#3a0718" data-cart>Thaila <b data-count>0</b></button>
+<nav class="nav" aria-label="Thaila"><button data-go="a-shop" data-cat="sabzi">Sabzi aur phal</button><button data-go="a-shop" data-cat="ration">Ration</button><button data-go="a-gift">Sabzi ki tokri</button><button data-go="a-bulk">Bulk order</button></nav></header>
+<section class="hero w"><div><h1>Ghar ka poora saman, ek hi thaile mein</h1><p>Taazi sabzi, doodh, atta, dal, masala, sabun aur baaki sab kuch. List banaiye, hum ghar pahuncha denge.</p><button class="btn" data-go="a-shop">Saman dekhein</button></div><div id="a-bag" style="padding-bottom:0"></div></section>
 <section class="sec w"><div class="cats" id="a-cats"></div></section>
-<section class="w" id="a-shop" style="padding-bottom:clamp(40px,5vw,72px)"><div class="row"><h2 data-title>From the counter</h2><div class="chips" data-chips></div></div><div class="grid" data-grid></div></section>
-<section class="gift sec w" id="a-gift"><div class="in"><div id="a-box"></div><div><h2>Fill your own dabba</h2><p>Choose six fillings, 100 g each, for Diwali, Eid, weddings or a new house. Tap a compartment to empty it.</p><div class="fills" id="a-fills"></div><div class="chips" style="align-items:center"><output id="a-sum"></output><button class="btn" id="a-add">Add dabba to basket</button></div></div></div></section>
-<section class="bulk sec w" id="a-bulk"><div class="in"><div><h2>Buying for a wedding or a shop?</h2><p style="margin:14px 0 22px;max-width:44ch">The more you take, the lower the rate. Mix any items to reach the weight.</p><button class="btn" data-say="The bulk enquiry form comes in the full build.">Ask for a bulk rate</button></div><ul><li>5 kg<i style="width:30%"></i>5% off</li><li>25 kg<i style="width:60%"></i>10% off</li><li>100 kg<i style="width:90%"></i>15% off</li></ul></div></section>
+<section class="w" id="a-shop" style="padding-bottom:clamp(40px,5vw,72px)"><div class="row"><h2 data-title></h2></div><div class="chips" data-chips style="margin-bottom:28px"></div><div class="grid" data-grid></div></section>
+<section class="gift sec w" id="a-gift"><div class="in"><div id="a-box"></div><div><h2>Apni sabzi ki tokri khud bharein</h2><p>Koi bhi chhe cheezein chunein, har ek 500 g. Kisi khaane par tap karein to woh khaali ho jayega.</p><div class="fills" id="a-fills"></div><div class="chips" style="align-items:center"><output id="a-sum"></output><button class="btn" id="a-add">Tokri thaile mein daalein</button></div></div></div></section>
+<section class="bulk sec w" id="a-bulk"><div class="in"><div><h2>Shaadi, hostel ya dukaan ke liye saman chahiye?</h2><p style="margin:14px 0 22px;max-width:44ch">Jitna zyada saman, utna kam rate. Alag alag cheezein mila kar bhi bill poora kar sakte hain.</p><button class="btn" data-say="Bulk order ka form poori website mein banega.">Bulk rate poochhein</button></div><ul><li>₹5,000<i style="width:30%"></i>3% kam</li><li>₹15,000<i style="width:60%"></i>5% kam</li><li>₹50,000<i style="width:90%"></i>8% kam</li></ul></div></section>
 <footer><div class="foot sec w" data-foot></div></footer></div>
 
 <!-- B -->
 <div class="shop b" id="khata" role="tabpanel" aria-labelledby="t-khata" hidden>
-<header class="top w head"><div class="logo">सौदाघर Saudaghar</div><label class="find" data-find></label><button class="btn" data-cart>Khata <b data-count>0</b></button>
-<nav class="nav" aria-label="Khata"><button data-go="b-shop" data-cat="staple">Dal, chawal, atta</button><button data-go="b-shop" data-cat="spice">Masala</button><button data-go="b-shop" data-cat="dry">Dry fruits</button><button data-go="b-packs">Monthly ration</button></nav></header>
-<section class="hero"><div class="t w"><div><h1>Your mohalla kirana, now online</h1><p>Dal, chawal, masala and mewa weighed out the way you ask for it.</p></div><button class="btn" data-go="b-packs">Order monthly ration</button></div><div id="b-front"></div></section>
-<section class="sec w main" id="b-shop"><div class="aisle" data-aisle></div><div><h2 data-title>All items</h2><div class="grid" data-grid></div></div><aside class="khata" id="b-khata" aria-label="Your khata"></aside></section>
-<button class="btn fab" data-cart><span>Open khata</span><b data-total></b></button>
-<section class="packs sec w" id="b-packs"><div class="row"><h2>The month's ration in one tap</h2></div><div class="grid" id="b-packg"></div></section>
+<header class="top w head"><div class="logo">Saudaghar</div><label class="find" data-find></label><button class="btn" data-cart>Khata <b data-count>0</b></button>
+<nav class="nav" aria-label="Khata"><button data-go="b-shop" data-cat="ration">Atta, dal, chawal</button><button data-go="b-shop" data-cat="doodh">Doodh aur bread</button><button data-go="b-shop" data-cat="safai">Safai</button><button data-go="b-packs">Mahine ka ration</button></nav></header>
+<section class="hero"><div class="t w"><div><h1>Aapke mohalle ki kirana dukaan, ab online</h1><p>Atta, dal, tel, doodh, sabzi, sabun. Jo chahiye, khate mein likhwa dijiye.</p></div><button class="btn" data-go="b-packs">Mahine ka ration mangwayein</button></div><div id="b-front"></div></section>
+<section class="sec w main" id="b-shop"><div class="aisle" data-aisle></div><div><h2 data-title></h2><div class="grid" data-grid></div></div><aside class="khata" id="b-khata" aria-label="Aapka khata"></aside></section>
+<button class="btn fab" data-cart><span>Khata kholein</span><b data-total></b></button>
+<section class="packs sec w" id="b-packs"><div class="row"><h2>Mahine ka ration, ek tap mein</h2></div><div class="grid" id="b-packg"></div></section>
 <footer><div class="foot sec w" data-foot></div></footer></div>
 
 <!-- C -->
-<div class="shop c" id="barni" role="tabpanel" aria-labelledby="t-barni" hidden>
-<header class="top w head"><div class="logo">Saudaghar</div><nav class="nav" aria-label="Barni"><button data-go="c-shop">Shop</button><button data-go="c-grade">Grades</button><button data-go="c-orig">Origins</button></nav><label class="find" data-find></label><button class="btn" data-cart>Basket <b data-count>0</b></button></header>
+<div class="shop c" id="rack" role="tabpanel" aria-labelledby="t-rack" hidden>
+<header class="top w head"><div class="logo">Saudaghar</div><nav class="nav" aria-label="Rack"><button data-go="c-shop">Saman</button><button data-go="c-meals">Aaj kya banega</button><button data-go="c-milk">Roz ka doodh</button></nav><label class="find" data-find></label><button class="btn" data-cart>Basket <b data-count>0</b></button></header>
 <section class="hero"><div class="in w" id="c-hero"></div></section>
 <div class="shelf w" id="c-shelf"></div>
-<section class="sec w" id="c-shop"><div class="row"><h2 data-title>The full pantry</h2><div class="chips" data-chips></div></div><div class="grid" data-grid></div></section>
-<section class="grade sec w" id="c-grade"><h2>What the number on a cashew means</h2><p class="lead">Whole cashews are graded by how many kernels make a pound. A lower number means bigger nuts. Each panel holds about the same weight.</p><div class="in" id="c-gr"></div></section>
-<section class="orig sec w" id="c-orig"><h2 style="margin-bottom:24px">Shop by where it grows</h2><div id="c-or"></div></section>
+<section class="sec w" id="c-shop"><div class="row"><h2 data-title></h2></div><div class="chips" data-chips style="margin-bottom:28px"></div><div class="grid" data-grid></div></section>
+<section class="meals sec w" id="c-meals"><h2>Aaj kya banega?</h2><p class="lead">Khana chunein, uska saara saman ek saath basket mein aa jayega.</p><div class="in" id="c-ml"></div></section>
+<section class="milk sec w" id="c-milk"><div><h2>Roz subah doodh, bina yaad dilaye</h2><p class="lead">Din aur matra chunein. Jab ghar par na hon, us din ko band kar dein.</p></div><div id="c-mk"></div></section>
 <footer><div class="foot sec w" data-foot></div></footer></div>
 
-<dialog id="cart" aria-label="Basket"><div class="bk" id="cartin"></div></dialog>
+<dialog id="cart" aria-label="Aapka saman"><div class="bk" id="cartin"></div></dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-// g = spacing between pieces, s = scale, b = colour behind them, pow = powder
-const I={almond:{g:15,b:'#5b2c10'},cashew:{g:16,b:'#b98f55'},pista:{g:14,b:'#7a6a35'},walnut:{g:20,b:'#6e431c'},anjeer:{g:23,b:'#5e3512'},raisin:{g:11,b:'#6d5a14'},date:{g:18,b:'#2b0d06'},elaichi:{g:11,b:'#4a6320'},kesar:{g:8,b:'#7a1006'},pepper:{g:8,b:'#1f1814'},chilli:{g:12,b:'#6f0d0a'},rajma:{g:12,b:'#430d10'},chana:{g:11,b:'#9a6d2a'},toor:{g:7.5,b:'#b87708'},masoor:{g:7.5,b:'#a83e10'},moong:{g:7.5,b:'#465c17'},rice:{g:8,b:'#d8c89c'},gur:{g:19,b:'#6d3509'},haldi:{pow:1,b:'#eda009'},atta:{pow:1,b:'#e6cfa4'}};
-// id, name, Hindi, category, item, rate per kg (saffron per g), sizes, origin, note
+// loose goods: g = spacing between pieces, b = colour behind them, pow = powder
+const I={almond:{g:15,b:'#5b2c10'},cashew:{g:16,b:'#b98f55'},raisin:{g:11,b:'#6d5a14'},anjeer:{g:23,b:'#5e3512'},elaichi:{g:11,b:'#4a6320'},chilli:{g:12,b:'#6f0d0a'},rajma:{g:12,b:'#430d10'},chana:{g:11,b:'#9a6d2a'},toor:{g:7.5,b:'#b87708'},masoor:{g:7.5,b:'#a83e10'},moong:{g:7.5,b:'#465c17'},rice:{g:8,b:'#d8c89c'},gur:{g:19,b:'#6d3509'},chai:{g:4.6,b:'#160a04'},haldi:{pow:1,b:'#eda009'},atta:{pow:1,b:'#e6cfa4'},cheeni:{pow:1,b:'#f1eee6'},
+tamatar:{g:22,b:'#7a120b'},seb:{g:22,b:'#5a0a13'},pyaaz:{g:22,b:'#54162f'},aloo:{g:23,b:'#6f4c20'},nimbu:{g:18,b:'#8f7607'},gajar:{g:19,b:'#8a3a07'},kela:{g:19,b:'#8f6a0c'},hmirch:{g:13,b:'#2c5312'},anda:{g:19,b:'#8d7147'}};
+const C={all:'Sab kuch',sabzi:'Sabzi aur phal',doodh:'Doodh, anda, bread',ration:'Atta, dal, chawal',masala:'Masala, tel, ghee',nashta:'Chai aur nashta',mewa:'Mewa',safai:'Ghar ki safai',badan:'Sabun aur shampoo'};
+// id, name, pack label, aisle, what it looks like (loose item, or [shape, colour, second colour]), sizes and prices, line, other search words
 const P=[
-['anjeer','Afghani anjeer','अंजीर','dry','anjeer',1600,[250,500,1000],'Kandahar, Afghanistan','Sun-dried figs, soft enough to eat as they are. Soak two overnight and have them with warm milk.'],
-['badam','Mamra badam','बादाम','dry','almond',2800,[100,250,500],'Iran','Small, curved and rich in oil. Soak and peel for the morning, or roast with a little salt.'],
-['kaju','Whole kaju W240','काजू','dry','cashew',1100,[250,500,1000],'Kollam, Kerala','Large whole kernels with a clean bite. Good raw, better fried in ghee for pulao.'],
-['pista','Roasted pista','पिस्ता','dry','pista',1300,[250,500,1000],'Iran','Roasted in the shell with light salt, and naturally split so they open with a thumbnail.'],
-['akhrot','Kashmiri akhrot giri','अखरोट','dry','walnut',1500,[250,500,1000],'Anantnag, Kashmir','Light-coloured walnut halves with little bitterness. Keep the jar somewhere cool.'],
-['kishmish','Green kishmish','किशमिश','dry','raisin',560,[250,500,1000],'Kandahar, Afghanistan','Long, shade-dried green raisins, sweet with a slight sharpness. For kheer, pulao and snacking.'],
-['khajur','Ajwa khajur','खजूर','dry','date',1800,[250,500,1000],'Madinah, Saudi Arabia','Dark, soft dates with a mild sweetness that sits closer to prune than caramel.'],
-['kesar','Kashmiri kesar','केसर','spice','kesar',420,[1,2,5],'Pampore, Kashmir','Deep red saffron strands. Steep a pinch in warm milk for ten minutes before you use it.'],
-['elaichi','Green elaichi 8 mm','इलायची','spice','elaichi',3600,[50,100,250],'Idukki, Kerala','Bold green pods with full seeds. Crush just before the chai boils.'],
-['mirch','Kashmiri lal mirch','लाल मिर्च','spice','chilli',720,[100,250,500],'Kashmir','Whole dried chillies, chosen for deep red colour more than heat.'],
-['kali','Kali mirch','काली मिर्च','spice','pepper',980,[100,250,500],'Wayanad, Kerala','Whole black peppercorns. Grind fresh for the best aroma.'],
-['haldi','Haldi powder','हल्दी','spice','haldi',320,[100,250,500],'Erode, Tamil Nadu','Ground turmeric with a warm smell and strong colour, for everyday cooking.'],
-['basmati','Aged basmati','बासमती','staple','rice',180,[1000,2000,5000],'Karnal, Haryana','Long-grain rice, aged so the grains stay separate in biryani and pulao.'],
-['toor','Toor dal','तूर दाल','staple','toor',170,[500,1000,2000],'Latur, Maharashtra','Split pigeon peas that cook down soft for everyday dal and sambar.'],
-['masoor','Masoor dal','मसूर दाल','staple','masoor',120,[500,1000,2000],'Madhya Pradesh','Red lentils, no soaking needed. On the table in about twenty minutes.'],
-['moong','Sabut moong','साबुत मूंग','staple','moong',140,[500,1000,2000],'Rajasthan','Whole green gram for dal, khichdi or sprouting at home.'],
-['rajma','Rajma','राजमा','staple','rajma',190,[500,1000,2000],'Jammu','Small red beans with a creamy centre. Soak overnight.'],
-['chana','Kabuli chana','काबुली चना','staple','chana',160,[500,1000,2000],'Madhya Pradesh','Large white chickpeas for chole and salads. Soak overnight.'],
-['atta','Chakki atta','आटा','staple','atta',52,[1000,5000,10000],'Sehore, Madhya Pradesh','Stone-ground whole wheat flour for soft rotis.'],
-['gur','Desi gur','गुड़','staple','gur',110,[500,1000,2000],'Kolhapur, Maharashtra','Cane jaggery in rough pieces, for chai, chikki and after meals.']
-].map(([id,n,hi,cat,item,rate,sz,from,note])=>({id,n,hi,cat,item,rate,sz,from,note}));
-const by=id=>P.find(p=>p.id===id),C={all:'All',dry:'Dry fruits',spice:'Spices',staple:'Staples'};
-const money=n=>'₹'+Math.round(n).toLocaleString('en-IN'),wt=w=>w<1000?w+' g':w/1000+' kg';
-const cost=(p,w)=>p.id==='kesar'?p.rate*w:p.rate*w/1000;
+['aloo','Aloo','Aloo','sabzi','aloo',[['500 g',18],['1 kg',34],['5 kg',160]],'Naye aloo, sabzi aur paratha dono ke liye.','potato'],
+['pyaaz','Pyaaz','Pyaaz','sabzi','pyaaz',[['500 g',22],['1 kg',42],['5 kg',200]],'Sookhe chhilke wale laal pyaaz, zyada din tikte hain.','onion pyaz'],
+['tamatar','Tamatar','Tamatar','sabzi','tamatar',[['500 g',24],['1 kg',46],['2 kg',90]],'Pake laal tamatar, gravy aur salad ke liye.','tomato'],
+['gajar','Gajar','Gajar','sabzi','gajar',[['500 g',30],['1 kg',56]],'Meethi gajar, halwa ho ya salad.','carrot'],
+['hmirch','Hari mirch','Hari mirch','sabzi','hmirch',[['500 g',45],['1 kg',85]],'Teekhi hari mirch, tadke aur achar ke liye.','green chilli'],
+['nimbu','Nimbu','Nimbu','sabzi','nimbu',[['500 g',50],['1 kg',95]],'Patle chhilke aur zyada ras wale nimbu.','lemon'],
+['kela','Kela','Kela','sabzi','kela',[['500 g',28],['1 kg',52]],'Paka meetha kela, nashte ke liye taiyaar.','banana'],
+['seb','Seb','Seb','sabzi','seb',[['500 g',90],['1 kg',175]],'Kurkure laal seb, tiffin ke liye acche.','apple'],
+['milk','Taaza doodh','Doodh','doodh',['carton','#2f7fd6','#fff'],[['500 ml',33],['1 litre',64]],'Full cream doodh. Chai, dahi aur peene ke liye.','milk'],
+['dahi','Dahi','Dahi','doodh',['tub','#2f7fd6','#fff'],[['400 g',40],['1 kg',88]],'Gaadha jama hua dahi, raita aur kadhi ke liye.','curd yogurt'],
+['anda','Ande','Ande','doodh','anda',[['6 pieces',48],['12 pieces',92],['30 pieces',220]],'Farm ke taaze ande, sambhal kar pack kiye hue.','eggs egg'],
+['bread','Brown bread','Bread','doodh',['bread','#c98a3f','#7a4312'],[['400 g',45]],'Narm atta bread, toast aur sandwich ke liye.','double roti'],
+['makhan','Makhan','Makhan','doodh',['bar','#ffd23a','#b3121f'],[['100 g',58],['500 g',275]],'Halka namkeen makhan, paratha aur toast par.','butter'],
+['atta','Chakki atta','Atta','ration','atta',[['1 kg',52],['5 kg',245],['10 kg',470]],'Chakki ka pisa atta, narm roti ke liye.','flour gehu'],
+['basmati','Basmati chawal','Chawal','ration','rice',[['1 kg',140],['5 kg',670]],'Lambe daane wala chawal, biryani aur pulao ke liye.','rice'],
+['toor','Toor dal','Toor dal','ration','toor',[['500 g',85],['1 kg',165],['2 kg',325]],'Roz ki dal aur sambar ke liye.','arhar lentil'],
+['masoor','Masoor dal','Masoor dal','ration','masoor',[['500 g',55],['1 kg',105]],'Jaldi galne wali laal dal, bhigone ki zaroorat nahin.','lentil'],
+['moong','Sabut moong','Moong','ration','moong',[['500 g',70],['1 kg',135]],'Dal, khichdi ya ankurit karne ke liye.','lentil'],
+['rajma','Rajma','Rajma','ration','rajma',[['500 g',90],['1 kg',175]],'Raat ko bhigo dein, subah jaldi gal jayega.','kidney beans'],
+['chana','Kabuli chana','Kabuli chana','ration','chana',[['500 g',80],['1 kg',155]],'Bade daane, chhole ke liye.','chickpeas chole'],
+['cheeni','Cheeni','Cheeni','ration','cheeni',[['1 kg',46],['5 kg',225]],'Saaf, bareek daane wali cheeni.','sugar'],
+['tel','Sarson ka tel','Sarson tel','masala',['bottle','#f0b400','#b3121f'],[['1 litre',165],['5 litre',800]],'Kachi ghani ka tel, tadke aur achar ke liye.','mustard oil'],
+['ghee','Desi ghee','Desi ghee','masala',['tin','#e08a00','#fff4c7'],[['500 ml',330],['1 litre',640]],'Dal, roti aur halwe ka asli swaad.','clarified butter'],
+['haldi','Haldi powder','Haldi','masala','haldi',[['100 g',28],['250 g',65]],'Gehre rang ki pisi haldi.','turmeric'],
+['mirch','Sabut lal mirch','Lal mirch','masala','chilli',[['100 g',45],['250 g',105]],'Rang zyada, teekhapan theek theek.','red chilli'],
+['elaichi','Hari elaichi','Elaichi','masala','elaichi',[['50 g',180],['100 g',350]],'Chai, kheer aur biryani ki khushboo.','cardamom'],
+['namak','Namak','Namak','masala',['pack','#1c57b5','#fff'],[['1 kg',26]],'Iodine wala bareek namak.','salt'],
+['chaip','Chai patti','Chai patti','nashta',['box','#a3151c','#ffd76a'],[['250 g',110],['500 g',210],['1 kg',410]],'Kadak rang aur swaad wali patti.','tea'],
+['biscuit','Glucose biscuit','Biscuit','nashta',['pack','#f4b81c','#a3151c'],[['250 g',30],['800 g',85]],'Chai mein dubo kar khane wale biscuit.','cookies'],
+['namkeen','Aloo bhujia','Bhujia','nashta',['pack','#d8431f','#fff'],[['200 g',55],['1 kg',240]],'Kurkuri masaledar bhujia, chai ke saath.','snacks namkeen'],
+['noodles','Masala noodles','Noodles','nashta',['pack','#e3342f','#ffe04a'],[['280 g',56],['560 g',108]],'Jhatpat bhookh ke liye, masala andar hai.','instant maggi'],
+['jam','Mixed fruit jam','Jam','nashta',['jar','#b3123a','#fff'],[['500 g',165]],'Bread aur paratha dono par accha lagta hai.','spread'],
+['badam','Badam','Badam','mewa','almond',[['100 g',95],['250 g',230],['500 g',450]],'Raat ko bhigo kar subah khayein.','almond dry fruit'],
+['kaju','Kaju','Kaju','mewa','cashew',[['100 g',110],['250 g',265],['500 g',520]],'Sabut kaju, pulao aur mithai ke liye.','cashew dry fruit'],
+['kishmish','Kishmish','Kishmish','mewa','raisin',[['100 g',45],['250 g',105]],'Kheer aur seviyan ke liye.','raisin dry fruit'],
+['anjeer','Anjeer','Anjeer','mewa','anjeer',[['100 g',160],['250 g',385]],'Narm sookhe anjeer, doodh ke saath.','fig dry fruit'],
+['surf','Kapde dhone ka powder','Washing powder','safai',['box','#1c57b5','#ffe04a'],[['1 kg',120],['4 kg',450]],'Haath aur machine, dono dhulai ke liye.','detergent surf laundry'],
+['bartan','Bartan dhone ka liquid','Bartan liquid','safai',['bottle','#5aa61e','#ffe04a'],[['500 ml',99],['1 litre',185]],'Chiknai kaatne wala nimbu liquid.','dishwash utensils'],
+['phenyl','Farsh cleaner','Farsh cleaner','safai',['bottle','#0f8a86','#fff'],[['1 litre',160]],'Pochhe ke paani mein ek dhakkan kaafi hai.','floor cleaner phenyl'],
+['sabun','Nahane ka sabun','Sabun','badan',['bar','#e5749b','#fff'],[['1 piece',38],['4 pieces',145]],'Halki khushboo wala roz ka sabun.','soap bath'],
+['shampoo','Shampoo','Shampoo','badan',['bottle','#6a3a9c','#fff'],[['180 ml',120],['650 ml',370]],'Poore parivaar ke liye halka shampoo.','hair'],
+['paste','Toothpaste','Toothpaste','badan',['tube','#c4122a','#fff'],[['100 g',62],['200 g',115]],'Pudine ki taazgi, subah aur raat.','teeth manjan']
+].map(([id,n,l,cat,look,sz,note,k])=>({id,n,l,cat,item:Array.isArray(look)?0:look,pk:Array.isArray(look)?look:0,sz,note,k}));
+const top=['tamatar','milk','atta','tel','biscuit','surf','kela','anda','toor','sabun','chaip','aloo','basmati','bread','namkeen'];
+const by=id=>P.find(p=>p.id===id),all=[...top.map(by),...P.filter(p=>!top.includes(p.id))];
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 
 /* drawing */
 let uid=0;
-const rand=k=>{let s=7;for(const c of k)s=(s*31+c.charCodeAt(0))|0;return()=>{s=(s*1664525+1013904223)|0;return(s>>>0)/2**32}};
+const rand=k=>{let s=7;for(const c of k+'')s=(s*31+c.charCodeAt(0))|0;return()=>{s=(s*1664525+1013904223)|0;return(s>>>0)/2**32}};
 const use=(i,x,y,r,s)=>`<use href="#${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r|0}) scale(${s})"/>`;
 function round(item,cx,cy,R,s=1){const c=I[item],id='k'+uid++,q=rand(item+R);let o=`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#${id})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c.b}"/>`;
  if(c.pow)o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gPw)"/>`;
@@ -315,83 +350,110 @@ function round(item,cx,cy,R,s=1){const c=I[item],id='k'+uid++,q=rand(item+R);let
 function box(item,x,y,w,h,s=1){const c=I[item],q=rand(item+w);let o=`<svg x="${x}" y="${y}" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${c.b}"/>`;
  if(!c.pow){const g=c.g*s*1.5;for(let b=0,j=0;b<h+g;b+=g*.8,j++)for(let a=j%2*g/2;a<w+g;a+=g)o+=use(item,a+(q()-.5)*g*.4,b+(q()-.5)*g*.4,q()*360,s)}
  return o+'</svg>'}
+const txt=(t,x,y,w,c,max=30,f='Baloo 2')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="${f}" font-weight="800" font-size="${Math.min(max,w/t.length*1.75).toFixed(1)}" fill="${c}">${t}</text>`;
 const bowlIn=(item,cx,cy,R,m='gBr',s=1)=>`<circle cx="${cx+R*.05}" cy="${cy+R*.1}" r="${R}" fill="#0003"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${m})"/><circle cx="${cx}" cy="${cy}" r="${R*.92}" fill="#0002"/>`+round(item,cx,cy,R*.88,s);
 const bowl=(item,m)=>`<svg viewBox="0 0 212 218" aria-hidden="true">${bowlIn(item,104,104,100,m)}</svg>`;
-const jarIn=(p,x,y,k,label=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="104" cy="284" rx="92" ry="8" fill="#0003"/><clipPath id="j${++uid}"><path d="M28 48H172Q190 58 190 82V262Q190 284 168 284H32Q10 284 10 262V82Q10 58 28 48Z"/></clipPath><g clip-path="url(#j${uid})"><rect width="200" height="290" fill="#e9f1ea"/><rect y="48" width="200" height="30" fill="#b9cbbd"/>${box(p.item,8,74,184,214)}<rect width="200" height="290" fill="url(#gGl)"/><path d="M24 74V262" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g><rect x="22" y="10" width="156" height="40" rx="7" fill="url(#gWd)"/><path d="M26 22H174M26 36H174" stroke="#5d3412" opacity=".4"/>${label?`<rect x="38" y="142" width="124" height="82" rx="3" fill="#fffdf4"/><text x="100" y="178" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="${p.hi.length>8?21:27}" fill="#10362a">${p.hi}</text><path d="M58 190H142" stroke="#f26b1d" stroke-width="2"/><text x="100" y="210" text-anchor="middle" font-family="Marcellus" font-size="14" fill="#10362a">Saudaghar</text>`:''}</g>`;
-const jar=p=>`<svg viewBox="0 0 208 292" aria-hidden="true">${jarIn(p,2,0,1)}</svg>`;
-const PC={dry:['#c4122a','#fff'],spice:['#ffd21f','#14204f'],staple:['#1f3fc4','#fff']};
-const pouch=p=>{const[c,t]=PC[p.cat];return`<svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="212" rx="78" ry="6" fill="#0002"/><path d="M26 8H174L170 34Q184 120 176 206Q100 218 24 206Q16 120 30 34Z" fill="${c}"/><path d="M26 8H174L171 28H29Z" fill="#0002"/><path d="M29 28H171" stroke="#fff" stroke-dasharray="4 3" opacity=".7"/><text x="100" y="68" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${p.hi.length>8?25:31}" fill="${t}">${p.hi}</text>${round(p.item,100,138,54,.85)}<circle cx="100" cy="138" r="55" fill="none" stroke="${t}" stroke-width="4"/><path d="M36 40Q26 120 34 198" stroke="#fff" stroke-width="7" opacity=".28" fill="none" stroke-linecap="round"/></svg>`};
+const jarIn=(p,x,y,k,label=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="104" cy="284" rx="92" ry="8" fill="#0003"/><clipPath id="j${++uid}"><path d="M28 48H172Q190 58 190 82V262Q190 284 168 284H32Q10 284 10 262V82Q10 58 28 48Z"/></clipPath><g clip-path="url(#j${uid})"><rect width="200" height="290" fill="#e9f1ea"/><rect y="48" width="200" height="30" fill="#b9cbbd"/>${box(p.item,8,74,184,214)}<rect width="200" height="290" fill="url(#gGl)"/><path d="M24 74V262" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g><rect x="22" y="10" width="156" height="40" rx="7" fill="url(#gWd)"/><path d="M26 22H174M26 36H174" stroke="#5d3412" opacity=".4"/>${label?`<rect x="38" y="142" width="124" height="82" rx="3" fill="#fffdf4"/>${txt(p.l,100,180,112,'#10362a',26,'Marcellus')}<path d="M58 192H142" stroke="#f26b1d" stroke-width="2"/><text x="100" y="211" text-anchor="middle" font-family="Marcellus" font-size="14" fill="#10362a">Saudaghar</text>`:''}</g>`;
+/* packed goods, all in a 200 x 220 box standing on y=212 */
+const SH={
+bottle:(c,d,l)=>`<rect x="80" y="4" width="40" height="28" rx="5" fill="${d}"/><path d="M80 14H120M80 22H120" stroke="#0003" stroke-width="2"/><path d="M84 32H116V46C140 56 148 70 148 92V198Q148 212 134 212H66Q52 212 52 198V92C52 70 60 56 84 46Z" fill="${c}"/><rect x="52" y="104" width="96" height="74" fill="${d}"/>${txt(l,100,148,88,c==='#f0b400'?'#fff':c,24)}<path d="M64 86V198" stroke="#fff" stroke-width="7" opacity=".4" stroke-linecap="round"/><path d="M136 70Q148 78 148 92V198Q148 212 134 212H128Q138 206 138 190V96Q138 80 130 66Z" fill="#0002"/>`,
+carton:(c,d,l)=>`<path d="M52 66L70 30H130L148 66V212H52Z" fill="${d}"/><rect x="66" y="12" width="68" height="20" fill="${c}"/><path d="M52 66H148M70 32L62 66M130 32L138 66" stroke="#0002" stroke-width="2"/><path d="M52 124Q76 104 100 124T148 124V212H52Z" fill="${c}"/>${txt(l,100,100,86,c,28)}<path d="M100 140C112 156 114 162 114 168A14 14 0 0 1 86 168C86 162 88 156 100 140Z" fill="${d}"/><path d="M134 40L148 66V212H130V66Z" fill="#0001"/>`,
+tub:(c,d,l)=>`<path d="M30 92H170L156 202Q154 212 144 212H56Q46 212 44 202Z" fill="${d}"/><path d="M34 122H166L158 184H42Z" fill="${c}"/><rect x="22" y="74" width="156" height="22" rx="8" fill="${c}"/><path d="M24 92H176" stroke="#0003" stroke-width="3"/>${txt(l,100,164,100,d,34)}<path d="M150 96H170L156 202Q154 212 144 212H138Z" fill="#0002"/>`,
+tin:(c,d,l)=>`<path d="M40 50V200Q40 212 100 212T160 200V50Z" fill="${c}"/><ellipse cx="100" cy="50" rx="60" ry="13" fill="url(#gSt)"/><ellipse cx="100" cy="50" rx="46" ry="8" fill="#0002"/><path d="M40 88Q100 102 160 88V166Q100 180 40 166Z" fill="${d}"/>${txt(l,100,140,108,'#8a3a00',30)}<path d="M54 64V200" stroke="#fff" stroke-width="8" opacity=".35"/><path d="M142 58V210Q160 206 160 200V50Z" fill="#0002"/>`,
+box:(c,d,l)=>`<path d="M36 34H146V212H36Z" fill="${c}"/><path d="M146 34L170 22V200L146 212Z" fill="${c}"/><path d="M146 34L170 22V200L146 212Z" fill="#0004"/><path d="M36 34L60 22H170L146 34Z" fill="${c}"/><path d="M36 34L60 22H170L146 34Z" fill="#fff5"/><circle cx="91" cy="92" r="38" fill="${d}"/>${l==='Chai patti'?`<path d="M72 80H108V96Q106 112 90 112T72 96ZM108 84Q120 84 117 94T106 101" fill="${c}" stroke="${c}"/><path d="M82 74Q78 68 83 62M94 74Q90 68 95 62" stroke="${c}" stroke-width="3" fill="none"/>`:`<circle cx="80" cy="98" r="13" fill="${c}"/><circle cx="102" cy="86" r="15" fill="${c}"/><circle cx="104" cy="110" r="8" fill="${c}"/>`}${txt(l,91,166,98,d,26)}`,
+pack:(c,d,l)=>`<path d="M28 20L36 14 44 20 52 14 60 20 68 14 76 20 84 14 92 20 100 14 108 20 116 14 124 20 132 14 140 20 148 14 156 20 164 14 172 20Q164 110 172 206L164 212 156 206 148 212 140 206 132 212 124 206 116 212 108 206 100 212 92 206 84 212 76 206 68 212 60 206 52 212 44 206 36 212 28 206Q36 110 28 20Z" fill="${c}"/><path d="M29 34H171M29 192H171" stroke="#0003" stroke-width="2"/><path d="M33 84L167 62V128L33 150Z" fill="${d}"/><g transform="rotate(-9 100 108)">${txt(l,100,118,122,c,34)}</g><path d="M46 44Q50 110 46 184" stroke="#fff" stroke-width="8" opacity=".3" fill="none" stroke-linecap="round"/>`,
+jar:(c,d,l)=>`<rect x="52" y="40" width="96" height="26" rx="5" fill="#d9a227"/><path d="M56 48H144M56 57H144" stroke="#0003"/><path d="M56 66H144Q158 74 158 92V196Q158 212 142 212H58Q42 212 42 196V92Q42 74 56 66Z" fill="${c}"/><rect x="42" y="106" width="116" height="66" fill="${d}"/>${txt(l,100,150,90,c,36)}<path d="M56 86V198" stroke="#fff" stroke-width="8" opacity=".35" stroke-linecap="round"/>`,
+bar:(c,d,l)=>`<path d="M18 122L42 100H190L168 122Z" fill="${c}"/><path d="M18 122L42 100H190L168 122Z" fill="#fff6"/><path d="M168 122L190 100V184L168 212Z" fill="${c}"/><path d="M168 122L190 100V184L168 212Z" fill="#0003"/><rect x="18" y="122" width="150" height="90" fill="${c}"/><ellipse cx="93" cy="167" rx="62" ry="32" fill="${d}"/>${txt(l,93,177,104,d==='#fff'?'#a52c5a':'#fff',28)}`,
+tube:(c,d,l)=>`<g transform="translate(0 40) rotate(-12 100 110)"><path d="M12 72L150 84Q164 96 164 112T150 140L12 152Z" fill="${d}"/><path d="M12 72L150 84Q164 96 164 112T150 140L12 152Z" fill="#0001"/><path d="M12 92L156 96V126L12 132Z" fill="${c}"/><path d="M12 70V154M20 71V153" stroke="#0003" stroke-width="3"/><rect x="162" y="94" width="28" height="36" rx="4" fill="${c}"/>${txt(l,86,120,120,d,24)}</g>`,
+bread:(c,d,l)=>`<path d="M26 90C14 60 50 48 100 48S186 60 174 90V204Q174 212 166 212H34Q26 212 26 204Z" fill="${d}"/><path d="M36 92C26 68 56 58 100 58S174 68 164 92V202H36Z" fill="#f0cf96"/><path d="M26 120H174V184H26Z" fill="#b3121f"/>${txt(l,100,164,110,'#fff',38)}<g fill="${c}"><circle cx="66" cy="84" r="3"/><circle cx="92" cy="74" r="3"/><circle cx="124" cy="86" r="3"/><circle cx="146" cy="78" r="3"/><circle cx="104" cy="98" r="3"/></g><path d="M44 66Q38 130 42 200" stroke="#fff" stroke-width="7" opacity=".4" fill="none"/>`};
+const pkIn=p=>`<ellipse cx="102" cy="212" rx="74" ry="6" fill="#0003"/>`+SH[p.pk[0]](p.pk[1],p.pk[2],p.l);
+const crate=p=>`<ellipse cx="102" cy="212" rx="92" ry="6" fill="#0003"/><clipPath id="c${++uid}"><path d="M16 130Q30 62 100 58T184 130V160H16Z"/></clipPath><g clip-path="url(#c${uid})">${box(p.item,10,50,180,110,1.15)}</g><rect x="8" y="124" width="184" height="38" rx="3" fill="url(#gWd)"/><rect x="8" y="168" width="184" height="42" rx="3" fill="url(#gWd)"/><rect x="16" y="120" width="16" height="92" fill="#6d4019"/><rect x="168" y="120" width="16" height="92" fill="#6d4019"/>${txt(p.l,100,152,120,'#fff6df',24)}`;
+const sv=(o,vb='0 0 200 220')=>`<svg viewBox="${vb}" aria-hidden="true">${o}</svg>`;
+const PC={mewa:['#c4122a','#fff'],masala:['#ffd21f','#14204f'],ration:['#1f3fc4','#fff']};
+const pouch=p=>{const[c,t]=PC[p.cat];return sv(`<ellipse cx="100" cy="212" rx="78" ry="6" fill="#0002"/><path d="M26 8H174L170 34Q184 120 176 206Q100 218 24 206Q16 120 30 34Z" fill="${c}"/><path d="M26 8H174L171 28H29Z" fill="#0002"/><path d="M29 28H171" stroke="#fff" stroke-dasharray="4 3" opacity=".7"/>${txt(p.l,100,67,122,t,31)}${round(p.item,100,138,54,.85)}<circle cx="100" cy="138" r="55" fill="none" stroke="${t}" stroke-width="4"/><path d="M36 40Q26 120 34 198" stroke="#fff" stroke-width="7" opacity=".28" fill="none" stroke-linecap="round"/>`)};
+const fresh=p=>p.cat==='sabzi'||p.cat==='doodh';
+const picA=p=>p.pk?sv(pkIn(p),'-6 2 212 218'):bowl(p.item),picB=p=>p.pk?sv(pkIn(p)):fresh(p)?sv(crate(p)):pouch(p),picC=p=>sv(p.pk?pkIn(p):fresh(p)?crate(p):jarIn(p,20,-14,.8),'-10 -18 220 236');
+const at=(p,x,y,k,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r} ${100*k} ${200*k}) scale(${k})">${SH[p.pk[0]](p.pk[1],p.pk[2],p.l)}</g>`;
 
 /* big pictures */
-{let o='<circle cx="330" cy="350" r="318" fill="#a35c00" opacity=".35"/><circle cx="320" cy="330" r="318" fill="url(#gBr)"/><circle cx="320" cy="330" r="294" fill="#0002"/><circle cx="320" cy="330" r="290" fill="url(#gBr)"/>';
- for(let i=0;i<48;i++){const t=i*Math.PI/24;o+=`<circle cx="${320+306*Math.cos(t)}" cy="${330+306*Math.sin(t)}" r="4" fill="#8f5a10"/>`}
- ['pista','date','almond','raisin','walnut','cashew'].forEach((k,i)=>{const t=i*Math.PI/3-.5;o+=bowlIn(k,320+190*Math.cos(t),330+190*Math.sin(t),88)});
- o+=bowlIn('anjeer',320,330,92);
- o+=use('almond',26,70,40,1.3)+use('cashew',70,30,-20,1.3)+use('elaichi',16,130,70,1.3)+use('elaichi',610,40,20,1.4)+use('pista',30,590,60,1.3)+use('kesar',580,80,30,1.4);
- $('#a-thali').innerHTML=`<svg viewBox="0 0 650 660" role="img" aria-label="Brass thali with bowls of figs, almonds, pistachios, dates, raisins, walnuts and cashews">${o}</svg>`}
+{let o='<ellipse cx="340" cy="634" rx="330" ry="26" fill="#a35c00" opacity=".45"/>';
+ o+='<path d="M214 330C200 90 450 90 436 330" fill="none" stroke="#6b0b28" stroke-width="20"/>';
+ for(const[x,y,r]of[[158,214,-62],[150,236,-44],[166,256,-30]])o+=use('kela',x,y,r+100,3);
+ o+=at(by('tel'),150,40,1.35,-9)+at(by('chaip'),355,62,1.2,8)+at(by('surf'),445,120,1.15,14)+at(by('milk'),262,66,1.35,2)+at(by('bread'),200,170,1.1,-5)+at(by('biscuit'),376,176,1,12);
+ for(const[k,x,y,r]of[['gajar',170,300,-110],['gajar',196,292,-80],['tamatar',240,318,0],['seb',310,322,10],['pyaaz',366,316,-8],['tamatar',430,324,20],['nimbu',488,322,0]])o+=use(k,x,y,r,2.3);
+ o+='<path d="M118 316H532L560 610Q562 632 540 632H110Q88 632 90 610Z" fill="#8e1238"/><path d="M470 316H532L560 610Q562 632 540 632H496Z" fill="#0002"/><path d="M118 316H532L535 346H115Z" fill="#6b0b28"/><path d="M118 352H532M94 606H556" stroke="#f9b115" stroke-width="3" stroke-dasharray="9 8"/><path d="M224 346C214 470 426 470 424 346" fill="none" stroke="#f9b115" stroke-width="20" stroke-linecap="round"/><text x="324" y="540" text-anchor="middle" font-family="Rozha One" font-size="72" fill="#fff">Saudaghar</text><text x="324" y="582" text-anchor="middle" font-family="Mukta" font-weight="600" font-size="25" fill="#ffdf94">kirana aur supermarket</text>';
+ for(const[k,x,y,r]of[['aloo',52,606,0],['pyaaz',604,598,6],['tamatar',650,612,30],['nimbu',566,618,10]])o+=use(k,x,y,r,k==='nimbu'?1.7:2);
+ $('#a-bag').innerHTML=`<svg viewBox="0 0 690 662" role="img" aria-label="Laal thaila jismein tel, doodh, bread, chai patti, washing powder, biscuit, phal aur sabzi bhari hai">${o}</svg>`}
 {let o='<rect x="60" y="84" width="1120" height="316" fill="#f3e3bd"/><rect x="60" y="84" width="1120" height="60" fill="#0002"/>';
- const sh=['kaju','badam','pista','kishmish','akhrot','khajur','elaichi','kali','mirch','haldi','anjeer','rajma','chana'];
- for(let r=0;r<2;r++){const y=226+r*88;for(let i=0;i<13;i++)o+=jarIn(by(sh[(i+r*5)%13]),84+i*82.5,y-73,.255,0);o+=`<rect x="60" y="${y}" width="1120" height="10" fill="#8a5a2c"/><rect x="60" y="${y+10}" width="1120" height="7" fill="#0002"/>`}
+ const s1=['kaju','badam','toor','mirch','rajma','elaichi','masoor','chana','moong','basmati','haldi','kishmish','anjeer'],s2=['shampoo','surf','bartan','chaip','namkeen','jam','ghee','tel','noodles','biscuit','namak','phenyl','surf'];
+ for(let i=0;i<13;i++)o+=jarIn(by(s1[i]),84+i*82.5,153,.255,0)+at(by(s2[i]),86+i*82.5,239,.35);
+ for(const y of[226,314])o+=`<rect x="60" y="${y}" width="1120" height="10" fill="#8a5a2c"/><rect x="60" y="${y+10}" width="1120" height="7" fill="#0002"/>`;
  o+='<rect x="40" y="348" width="1160" height="60" fill="#c4122a"/><rect x="40" y="340" width="1160" height="12" fill="#ffd21f"/>';
- ['toor','rice','masoor','moong','rajma','chana'].forEach((k,i)=>{const x=150+i*150+(i>2?190:0);const id='s'+uid++;o+=`<path d="M${x-62} 326Q${x-76} 400 ${x-60} 420H${x+60}Q${x+76} 400 ${x+62} 326Z" fill="#c79a5b"/><path d="M${x-40} 340V410M${x-14} 344V410M${x+14} 344V410M${x+40} 340V410" stroke="#a0763c" stroke-width="2"/><clipPath id="${id}"><path d="M${x-58} 326Q${x} 262 ${x+58} 326Q${x} 344 ${x-58} 326Z"/></clipPath><g clip-path="url(#${id})">${box(k,x-60,284,120,60)}</g><path d="M${x-62} 324Q${x} 346 ${x+62} 324" stroke="#e5c083" stroke-width="11" fill="none" stroke-linecap="round"/>`});
- o+='<g><path d="M592 340H648L640 322H600Z" fill="#14204f"/><path d="M620 324V250M556 262H684" stroke="#14204f" stroke-width="7" stroke-linecap="round"/><path d="M556 262L534 300H578ZM684 262L662 300H706Z" fill="none" stroke="#14204f" stroke-width="2"/><path d="M528 300H584Q578 318 556 318T528 300ZM656 300H712Q706 318 684 318T656 300Z" fill="url(#gBr)"/></g>';
+ ['toor','rice','aloo','pyaaz','tamatar','rajma'].forEach((k,i)=>{const x=150+i*150+(i>2?190:0),id='s'+uid++;o+=`<path d="M${x-62} 326Q${x-76} 400 ${x-60} 420H${x+60}Q${x+76} 400 ${x+62} 326Z" fill="#c79a5b"/><path d="M${x-40} 340V410M${x-14} 344V410M${x+14} 344V410M${x+40} 340V410" stroke="#a0763c" stroke-width="2"/><clipPath id="${id}"><path d="M${x-58} 326Q${x} 262 ${x+58} 326Q${x} 344 ${x-58} 326Z"/></clipPath><g clip-path="url(#${id})">${box(k,x-60,284,120,60,I[k].g>20?.7:1)}</g><path d="M${x-62} 324Q${x} 346 ${x+62} 324" stroke="#e5c083" stroke-width="11" fill="none" stroke-linecap="round"/>`});
+ o+='<path d="M592 340H648L640 322H600Z" fill="#14204f"/><path d="M620 324V250M556 262H684" stroke="#14204f" stroke-width="7" stroke-linecap="round"/><path d="M556 262L534 300H578ZM684 262L662 300H706Z" fill="none" stroke="#14204f" stroke-width="2"/><path d="M528 300H584Q578 318 556 318T528 300ZM656 300H712Q706 318 684 318T656 300Z" fill="url(#gBr)"/>';
  for(let i=0;i<20;i++)o+=`<path d="M${40+i*58} 84H${98+i*58}V122A29 24 0 0 1 ${40+i*58} 122Z" fill="${i%2?'#fff':'#e0202f'}"/>`;
- o+='<rect x="40" y="84" width="1160" height="8" fill="#0002"/><rect x="40" y="4" width="1160" height="82" fill="#ffd21f"/><rect x="48" y="12" width="1144" height="66" fill="none" stroke="#c4122a" stroke-width="3"/><text x="620" y="63" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="50" fill="#c4122a">सौदाघर किराना स्टोर</text><text x="76" y="54" font-family="Baloo 2" font-weight="700" font-size="25" fill="#14204f">दाल, चावल, मसाला</text><text x="1164" y="54" text-anchor="end" font-family="Baloo 2" font-weight="700" font-size="25" fill="#14204f">मेवा, गुड़, आटा</text>';
- $('#b-front').innerHTML=`<svg viewBox="0 0 1240 400" role="img" aria-label="Kirana shopfront with a painted sign, shelves of jars, sacks of dal and a weighing scale">${o}</svg>`}
+ o+='<rect x="40" y="84" width="1160" height="8" fill="#0002"/><rect x="40" y="4" width="1160" height="82" fill="#ffd21f"/><rect x="48" y="12" width="1144" height="66" fill="none" stroke="#c4122a" stroke-width="3"/><g font-family="Baloo 2" font-weight="700" font-size="24" fill="#14204f"><text x="620" y="61" text-anchor="middle" font-weight="800" font-size="46" fill="#c4122a">Saudaghar Kirana</text><text x="76" y="53">Atta, dal, chawal, masala</text><text x="1164" y="53" text-anchor="end">Doodh, sabzi, sabun, tel</text></g>';
+ $('#b-front').innerHTML=`<svg viewBox="0 0 1240 400" role="img" aria-label="Kirana dukaan: upar board, andar rack par dabbe aur packet, saamne dal, aloo, pyaaz ki boriyan aur tarazu">${o}</svg>`}
 
 /* basket */
-const cart=new Map();let cat='all',q='',pick='anjeer',pw=250;const size={};
+const cart=new Map();let cat='all',q='',more=false,pick='tamatar',pw=0;const size={};
 const put=(k,d,item)=>{const e=cart.get(k)||{...item,q:0};e.q+=d;e.q>0?cart.set(k,e):cart.delete(k);sync()};
-const add=(p,w,n=1)=>put(p.id+'|'+w,n,{n:p.n,s:wt(w),c:cost(p,w)});
+const add=(p,i,n=1)=>put(p.id+'|'+i,n,{n:p.n,s:p.sz[i][0],c:p.sz[i][1]});
 const sum=()=>[...cart.values()].reduce((a,e)=>a+e.q*e.c,0);
-const step=(k,e)=>`<span class="step"><button data-k="${k}" data-d="-1" aria-label="One less ${e.n}">−</button><b>${e.q}</b><button data-k="${k}" data-d="1" aria-label="One more ${e.n}">+</button></span>`;
-let tm;const say=t=>{const e=$('#toast');if($('#cart').open)$('#cart').append(e);else document.body.append(e);e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)};
+const step=(k,e)=>`<span class="step"><button data-k="${k}" data-d="-1" aria-label="${e.n} ek kam karein">−</button><b>${e.q}</b><button data-k="${k}" data-d="1" aria-label="${e.n} ek aur">+</button></span>`;
+let tm;const say=t=>{const e=$('#toast');($('#cart').open?$('#cart'):document.body).append(e);e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)};
+const esc=t=>t.replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
 
-const views=[['#thali',p=>bowl(p.item),p=>p.from],['#khata',pouch,p=>p.hi],['#barni',jar,p=>p.from]];
+const views=[['#thaila',picA,8],['#khata',picB,15],['#rack',picC,12]];
 function grids(){
- const t=q.trim().toLowerCase(),hit=P.filter(p=>(cat==='all'||p.cat===cat)&&(p.n+p.hi+p.from+C[p.cat]).toLowerCase().includes(t));
- for(const[v,pic,sub]of views){const r=$(v);if(r.hidden)continue;
-  const list=t||cat!=='all'||v==='#khata'?hit:v==='#thali'?hit.slice(0,8):hit.slice(0,12);
-  r.querySelector('[data-title]').textContent=t?`${hit.length} result${hit.length===1?'':'s'} for “${q.trim()}”`:cat==='all'?{'#thali':'From the counter','#khata':'All items','#barni':'The full pantry'}[v]:C[cat];
-  r.querySelector('[data-grid]').innerHTML=list.map(p=>{const w=size[p.id]||p.sz[0],k=p.id+'|'+w,e=cart.get(k);return`<article class="card"><div class="pic">${pic(p)}</div><h3>${p.n}</h3><p class="sub">${sub(p)}</p><select class="sel" id="${v.slice(1)}-${p.id}" data-size="${p.id}" aria-label="Pack size for ${p.n}">${p.sz.map(s=>`<option value="${s}"${s===w?' selected':''}>${wt(s)}</option>`).join('')}</select><div class="buy"><span class="price">${money(cost(p,w))}</span>${e?step(k,e):`<button class="btn" data-add="${p.id}" aria-label="Add ${p.n}">Add</button>`}</div></article>`}).join('')||`<p class="none">Nothing matches that. Try “anjeer”, “dal” or “Kerala”. <button class="btn" data-clear>Show everything</button></p>`;
+ const t=q.trim().toLowerCase(),hit=all.filter(p=>(cat==='all'||p.cat===cat)&&(p.n+' '+p.l+' '+p.k+' '+C[p.cat]).toLowerCase().includes(t));
+ for(const[v,pic,lim]of views){const r=$(v);if(r.hidden)continue;
+  const cut=!t&&cat==='all'&&!more,list=cut?hit.slice(0,lim):hit;
+  r.querySelector('[data-title]').textContent=t?`“${q.trim()}” ke liye ${hit.length} cheez${hit.length===1?'':'ein'} mili`:cat==='all'?'Roz ka saman':C[cat];
+  r.querySelector('[data-grid]').innerHTML=(list.map(p=>{const i=size[p.id]||0,k=p.id+'|'+i,e=cart.get(k);return`<article class="card"><div class="pic">${pic(p)}</div><h3>${p.n}</h3><p class="sub">${C[p.cat]}</p><select class="sel" id="${v.slice(1)}-${p.id}" data-size="${p.id}" aria-label="${p.n} ka size">${p.sz.map((s,j)=>`<option value="${j}"${j===i?' selected':''}>${s[0]}</option>`).join('')}</select><div class="buy"><span class="price">${money(p.sz[i][1])}</span>${e?step(k,e):`<button class="btn" data-add="${p.id}" aria-label="${p.n} add karein">Add</button>`}</div></article>`}).join('')||`<p class="none">“${esc(q.trim())}” nahin mila. “aloo”, “dal” ya “sabun” likh kar dekhein. <button class="btn" data-clear>Sab dikhayein</button></p>`)+(cut?`<p class="more"><button class="btn" data-more>Saari ${hit.length} cheezein dekhein</button></p>`:'');
  }
  $$('[data-chips]').forEach(e=>e.innerHTML=Object.entries(C).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${n}</button>`).join(''));
- $('[data-aisle]').innerHTML=Object.entries(C).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${bowl({all:'raisin',dry:'almond',spice:'chilli',staple:'toor'}[k],'gSt')}${n}</button>`).join('');
+ $('[data-aisle]').innerHTML=Object.entries(C).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${picB(by(face[k]))}<span>${n}</span></button>`).join('');
 }
+const face={all:'biscuit',sabzi:'tamatar',doodh:'milk',ration:'toor',masala:'tel',nashta:'chaip',mewa:'badam',safai:'surf',badan:'sabun'};
 function sync(){
  const n=[...cart.values()].reduce((a,e)=>a+e.q,0),L=[...cart];
  $$('[data-count]').forEach(e=>e.textContent=n);$$('[data-total]').forEach(e=>e.textContent=money(sum()));
- const pay=`<button class="btn" data-say="Checkout comes in the full build."${n?'':' disabled'}>Go to checkout</button>`;
- $('#b-khata').innerHTML=`<h2>Your khata <span>${n} item${n===1?'':'s'}</span></h2><div class="page"><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small>${step(k,e)}</div><b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Nothing written yet. Add an item.</li>'}</ul><div class="tot"><span>Total</span><b>${money(sum())}</b></div>${pay}</div>`;
- $('#cartin').innerHTML=`<header><h2>${$('#khata').hidden?'Your basket':'Your khata'}</h2><button data-close>Close</button></header><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small></div>${step(k,e)}<b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Your basket is empty.</li>'}</ul><div class="tot"><span>Total</span><span>${money(sum())}</span></div>${pay}`;
+ const pay=`<button class="btn" data-say="Payment ka page poori website mein banega."${n?'':' disabled'}>Order karein</button>`;
+ $('#b-khata').innerHTML=`<h2>Aapka khata <span>${n} cheezein</span></h2><div class="page"><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small>${step(k,e)}</div><b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Khata khaali hai. Koi cheez add karein.</li>'}</ul><div class="tot"><span>Kul</span><b>${money(sum())}</b></div>${pay}</div>`;
+ $('#cartin').innerHTML=`<header><h2>${!$('#khata').hidden?'Aapka khata':!$('#rack').hidden?'Aapki basket':'Aapka thaila'}</h2><button data-close>Band karein</button></header><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small></div>${step(k,e)}<b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Abhi kuch nahin hai. Koi cheez add karein.</li>'}</ul><div class="tot"><span>Kul</span><span>${money(sum())}</span></div>${pay}`;
  grids();
 }
 
 /* A extras */
-$('#a-cats').innerHTML=[['almond','Nuts','dry',''],['anjeer','Anjeer','all','anjeer'],['date','Khajur','all','khajur'],['kesar','Kesar','all','kesar'],['elaichi','Whole spices','spice',''],['toor','Dal and rice','staple','']].map(([i,n,c,s])=>`<button data-go="a-shop" data-cat="${c}" data-q="${s}">${bowl(i,'gBr')}${n}</button>`).join('');
-let fill=['anjeer','badam','pista','kaju',null,null];
-$('#a-fills').innerHTML=P.filter(p=>p.cat==='dry').concat(by('elaichi')).map(p=>`<button data-fill="${p.id}">${bowl(p.item)}<span>${p.n}</span></button>`).join('');
-function dabba(){
- let o='<rect x="14" y="22" width="600" height="420" rx="18" fill="#0004"/><rect x="4" y="4" width="600" height="420" rx="18" fill="#f9b115"/><rect x="14" y="14" width="580" height="400" rx="12" fill="none" stroke="#8e1238" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>';
- fill.forEach((f,i)=>{const x=28+i%3*188,y=28+(i>2)*188;o+=`<g data-slot="${i}" ${f?`role="button" tabindex="0" aria-label="Remove ${by(f).n}" style="cursor:pointer"`:''}>${f?box(by(f).item,x,y,176,184,1.25):`<rect x="${x}" y="${y}" width="176" height="184" fill="#c67f04"/><path d="M${x+88} ${y+76}v32m-16-16h32" stroke="#f9d27c" stroke-width="5" stroke-linecap="round"/>`}<path d="M${x} ${y+184}V${y}H${x+176}" fill="none" stroke="#0005" stroke-width="10"/></g>`});
- $('#a-box').innerHTML=`<svg viewBox="0 0 620 446" role="group" aria-label="Gift box with six compartments">${o}</svg>`;
- const n=fill.filter(Boolean).length;$('#a-sum').textContent=money(boxCost());$('#a-add').disabled=n<6;$('#a-add').textContent=n<6?`Choose ${6-n} more`:'Add dabba to basket';
+$('#a-cats').innerHTML=Object.keys(C).slice(1).map(k=>`<button data-go="a-shop" data-cat="${k}"><span>${picA(by(face[k]))}</span>${C[k]}</button>`).join('');
+let fill=['tamatar','aloo','pyaaz','gajar',null,null];
+$('#a-fills').innerHTML=P.filter(p=>p.cat==='sabzi').map(p=>`<button data-fill="${p.id}">${bowl(p.item)}<span>${p.n}</span></button>`).join('');
+const boxCost=()=>fill.filter(Boolean).reduce((a,f)=>a+by(f).sz[0][1],0);
+function tokri(){
+ let o='<rect x="14" y="22" width="600" height="420" rx="10" fill="#0004"/><rect x="4" y="4" width="600" height="420" rx="10" fill="url(#gWd)"/><path d="M12 12H596M12 416H596" stroke="#5d3412" opacity=".5" stroke-width="2"/>';
+ fill.forEach((f,i)=>{const x=28+i%3*188,y=28+(i>2)*188;o+=`<g data-slot="${i}" ${f?`role="button" tabindex="0" aria-label="${by(f).n} hatayein" style="cursor:pointer"`:''}>${f?box(by(f).item,x,y,176,184,1.35):`<rect x="${x}" y="${y}" width="176" height="184" fill="#5d3412"/><path d="M${x+88} ${y+76}v32m-16-16h32" stroke="#d9a86c" stroke-width="5" stroke-linecap="round"/>`}<path d="M${x} ${y+184}V${y}H${x+176}" fill="none" stroke="#0005" stroke-width="10"/></g>`});
+ $('#a-box').innerHTML=`<svg viewBox="0 0 620 446" role="group" aria-label="Chhe khaanon wali sabzi ki tokri">${o}</svg>`;
+ const n=fill.filter(Boolean).length;$('#a-sum').textContent=money(boxCost());$('#a-add').disabled=n<6;$('#a-add').textContent=n<6?`${6-n} aur chunein`:'Tokri thaile mein daalein';
 }
-const boxCost=()=>150+fill.filter(Boolean).reduce((a,f)=>a+cost(by(f),100),0);
-/* B extras */
-const packs=[['For two',[['atta',5000],['basmati',1000],['toor',1000],['masoor',500],['haldi',100],['gur',500]]],['For a family of four',[['atta',10000],['basmati',5000],['toor',2000],['rajma',1000],['chana',1000],['haldi',250]]],['Chai and mewa top-up',[['elaichi',50],['gur',1000],['badam',250],['kishmish',250],['kaju',250],['kali',100]]]];
-$('#b-packg').innerHTML=packs.map(([n,l],i)=>`<article><h3>${n}</h3><ul>${l.map(([d,w])=>`<li>${by(d).n}<span>${wt(w)}</span></li>`).join('')}</ul><div class="buy">${money(l.reduce((a,[d,w])=>a+cost(by(d),w),0))}<button class="btn" style="font-size:16px" data-pack="${i}">Add all ${l.length}</button></div></article>`).join('');
+/* ready lists: [name, line, [[product, size index]]] */
+const lists=n=>n.map(([t,s,l])=>({t,s,l,c:l.reduce((a,[d,i])=>a+by(d).sz[i][1],0)}));
+const packs=lists([['Do logon ke liye','',[['atta',1],['basmati',0],['toor',1],['tel',0],['cheeni',0],['namak',0],['chaip',0]]],['Chaar logon ka parivaar','',[['atta',2],['basmati',1],['toor',2],['rajma',1],['tel',1],['cheeni',1],['chaip',1]]],['Safai aur nahana','',[['surf',1],['bartan',1],['phenyl',0],['sabun',1],['shampoo',1],['paste',1]]]]);
+const meals=lists([['Rajma chawal','Raat ko rajma bhigona na bhoolein.',[['rajma',0],['basmati',0],['pyaaz',0],['tamatar',0]]],['Aloo paratha aur dahi','Subah ke nashte ya tiffin ke liye.',[['atta',0],['aloo',0],['hmirch',0],['dahi',0],['makhan',0]]],['Shaam ki chai','Mehmaan aa jayein to bhi kaafi hai.',[['milk',1],['chaip',0],['cheeni',0],['elaichi',0],['biscuit',0],['namkeen',0]]]]);
+$('#b-packg').innerHTML=packs.map((m,i)=>`<article><h3>${m.t}</h3><ul>${m.l.map(([d,j])=>`<li>${by(d).n}<span>${by(d).sz[j][0]}</span></li>`).join('')}</ul><div class="buy">${money(m.c)}<button class="btn" style="font-size:16px" data-pack="${i}">Sab add karein</button></div></article>`).join('');
 /* C extras */
-const shelf=['anjeer','badam','kaju','pista','akhrot','kishmish','khajur','kesar','elaichi','mirch'];
+$('#c-ml').innerHTML=meals.map((m,i)=>`<article><div class="pile">${m.l.slice(0,4).map(([d])=>picC(by(d))).join('')}</div><h3>${m.t}</h3><p>${m.s}</p><p class="ing">${m.l.map(([d,j])=>by(d).n+' '+by(d).sz[j][0]).join(', ')}</p><div class="pay">${money(m.c)}<button class="btn" data-meal="${i}">Sab add karein</button></div></article>`).join('');
+const shelf=['tamatar','milk','atta','tel','biscuit','toor','ghee','surf','anda','shampoo'];
 function hero(){const p=by(pick);
- $('#c-hero').innerHTML=`<div><h1>${p.n}</h1><p>${p.note}</p><div class="facts"><div><small>Grown in</small>${p.from}</div><div><small>Rate</small>${p.id==='kesar'?money(p.rate)+' per g':money(p.rate/10)+' per 100 g'}</div></div><div class="chips" role="group" aria-label="Pack size">${p.sz.map(s=>`<button data-pw="${s}" aria-pressed="${s===pw}">${wt(s)}</button>`).join('')}</div><div class="pay">${money(cost(p,pw))}<button class="btn" data-buy>Add to basket</button></div></div><div class="big">${jar(p)}</div>`;
+ $('#c-hero').innerHTML=`<div><h1>${p.n}</h1><p>${p.note}</p><div class="chips" role="group" aria-label="Size">${p.sz.map((s,i)=>`<button data-pw="${i}" aria-pressed="${i===pw}">${s[0]}</button>`).join('')}</div><div class="pay">${money(p.sz[pw][1])}<button class="btn" data-buy>Basket mein daalein</button></div></div><div class="big">${picC(p)}</div>`;
  $$('#c-shelf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pick))}
-$('#c-shelf').innerHTML=shelf.map(k=>`<button data-pick="${k}">${jar(by(k))}<span>${by(k).n}</span></button>`).join('');
-$('#c-gr').innerHTML=[['W180','170 to 180 kernels a pound','Largest of the three. For gifting and serving whole.',5,3,1.9],['W240','220 to 240 kernels a pound','Large and good value. For snacking and pulao.',5,4,1.72],['W320','300 to 320 kernels a pound','The everyday size. For gravies, barfi and baking.',7,4,1.35]].map(([g,n,t,a,b,s])=>{let o='';const r=rand(g);for(let i=0;i<a*b;i++)o+=use('cashew',(i%a+.5)*400/a,(Math.floor(i/a)+.5)*240/b,r()*360,s);return`<article><svg viewBox="0 0 400 240" aria-hidden="true">${o}</svg><b>${g}</b><strong>${n}</strong><p>${t}</p></article>`}).join('');
-$('#c-or').innerHTML=[['Kashmir','Saffron, walnuts and red chillies','walnut'],['Kerala','Cashews, cardamom and black pepper','elaichi'],['Afghanistan','Figs and green raisins','anjeer'],['Iran','Mamra almonds and pistachios','pista']].map(([n,t,i])=>`<button data-go="c-shop" data-cat="all" data-q="${n}">${bowl(i,'gSt')}<b>${n}</b><span>${t}</span><em>See ${P.filter(p=>p.from.includes(n)).length}</em></button>`).join('');
+$('#c-shelf').innerHTML=shelf.map(k=>`<button data-pick="${k}">${picC(by(k))}<span>${by(k).n}</span></button>`).join('');
+const D=['Som','Mangal','Budh','Jumerat','Jumma','Sanichar','Itwar'],on=[1,1,1,1,1,1,0];let lt=1;
+function milk(){const p=by('milk').sz[1][1],n=on.reduce((a,b)=>a+b,0);
+ $('#c-mk').innerHTML=`<div class="days">${D.map((d,i)=>`<button data-day="${i}" aria-pressed="${!!on[i]}">${sv(on[i]?SH.carton('#2f7fd6','#fff','Doodh'):`<g opacity=".25">${SH.carton('#51695f','#fff','Doodh')}</g>`)}${d}</button>`).join('')}</div><div class="pay"><div class="chips" role="group" aria-label="Roz kitna doodh">${[1,2,3].map(l=>`<button data-lt="${l}" aria-pressed="${l===lt}">${l} litre</button>`).join('')}</div><span>${money(n*lt*p)} <small>hafte ka</small></span><button class="btn" data-say="Roz ke doodh ki setting poori website mein banegi."${n?'':' disabled'}>Shuru karein</button></div>`}
 
-$$('[data-find]').forEach((e,i)=>e.innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><span class="sr">Search</span><input id="find${i}" type="search" placeholder="Search anjeer, dal, kesar" autocomplete="off">`);
-$$('[data-foot]').forEach(e=>e.innerHTML=`<div><div class="logo">Saudaghar</div><p style="margin-top:12px">Dry fruits, spices and kirana staples, weighed and packed to order.</p></div><div><h3>Shop</h3>${['dry','spice','staple'].map(c=>`<button data-go="${e.closest('.shop').querySelector('[data-grid]').closest('section').id}" data-cat="${c}">${C[c]}</button>`).join('')}</div><div><h3>Help</h3>${['Delivery','Returns','Contact'].map(t=>`<button data-say="The ${t.toLowerCase()} page comes in the full build.">${t}</button>`).join('')}</div><div><h3>Visit the shop</h3><p>Your address, phone number, opening hours and FSSAI licence number go here.</p></div><p class="note" style="grid-column:1/-1;max-width:none">Mockup. Prices, discounts, origins and pack sizes are samples.</p>`);
+$$('[data-find]').forEach((e,i)=>e.innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><span class="sr">Saman dhoondhein</span><input id="find${i}" type="search" placeholder="Aloo, doodh, sabun dhoondhein" autocomplete="off">`);
+$$('[data-foot]').forEach(e=>{const id=e.closest('.shop').querySelector('[data-grid]').closest('section').id;e.innerHTML=`<div><div class="logo">Saudaghar</div><p style="margin-top:12px">Sabzi se sabun tak, ghar ka saara saman ek jagah.</p></div><div><h3>Saman</h3>${['sabzi','doodh','ration','safai'].map(c=>`<button data-go="${id}" data-cat="${c}">${C[c]}</button>`).join('')}</div><div><h3>Madad</h3>${['Delivery','Saman wapsi','Humse baat karein'].map(t=>`<button data-say="“${t}” ka page poori website mein banega.">${t}</button>`).join('')}</div><div><h3>Dukaan par aayein</h3><p>Yahan aapka pata, phone number, khulne ka waqt aur FSSAI licence number aayega.</p></div><p class="note" style="grid-column:1/-1;max-width:none">Yeh sirf mockup hai. Daam, discount aur saman namune ke liye hain.</p>`});
 
 /* events */
 const find=t=>{q=t;$$('[data-find] input').forEach(i=>{if(i.value!==t)i.value=t});grids()};
@@ -405,27 +467,30 @@ document.addEventListener('click',e=>{
  if(e.target===$('#cart'))return $('#cart').close();
  const b=e.target.closest('button,[data-slot]');if(!b)return;const d=b.dataset;
  if(b.role==='tab'){history.replaceState(null,'','#'+b.getAttribute('aria-controls'));return show()}
- if(d.cat){cat=d.cat;find(d.q||'')}
+ if(d.cat){cat=d.cat;find('')}
  if(d.go)document.getElementById(d.go).scrollIntoView({behavior:'smooth'});
- if(d.add){const p=by(d.add);add(p,size[p.id]||p.sz[0]);say(p.n+' added')}
+ if(d.add){const p=by(d.add);add(p,size[p.id]||0);say(p.n+' add ho gaya')}
  if(d.k){const s=`[data-k="${d.k}"][data-d="${d.d}"]`,h='#'+(b.closest('[id]')?.id||'');put(d.k,+d.d);document.querySelector(`${h} ${s}`)?.focus()}
  if('cart'in d){sync();$('#cart').className=b.closest('.shop').classList[1];$('#cart').showModal()}
  if('close'in d)$('#cart').close();
+ if('more'in d){more=true;grids()}
  if('clear'in d){cat='all';find('')}
  if(d.say)say(d.say);
- if(d.fill){const i=fill.indexOf(null);if(i<0)say('The dabba is full. Tap a compartment to empty it.');else{fill[i]=d.fill;dabba()}}
- if(d.slot&&fill[d.slot]){fill[d.slot]=null;dabba()}
- if(b.id==='a-add'){const f=[...fill].sort();put('box'+f.join(),1,{n:'Gift dabba',s:f.map(x=>by(x).n).join(', '),c:boxCost()});say('Gift dabba added')}
- if(d.pack){packs[d.pack][1].forEach(([i,w])=>add(by(i),w));say(packs[d.pack][0]+' added')}
- if(d.pick){pick=d.pick;pw=by(pick).sz[0];hero()}
- if(d.pw){pw=+d.pw;hero()}
- if('buy'in d){add(by(pick),pw);say(by(pick).n+' added')}
+ if(d.fill){const i=fill.indexOf(null);if(i<0)say('Tokri bhar gayi hai. Kisi khaane par tap karke khaali karein.');else{fill[i]=d.fill;tokri()}}
+ if(d.slot&&fill[d.slot]){fill[d.slot]=null;tokri()}
+ if(b.id==='a-add'){const f=[...fill].sort();put('box'+f.join(),1,{n:'Sabzi ki tokri',s:f.map(x=>by(x).n).join(', '),c:boxCost()});say('Tokri add ho gayi')}
+ const m=d.pack?packs[d.pack]:d.meal?meals[d.meal]:0;if(m){m.l.forEach(([i,j])=>add(by(i),j));say(m.t+': saara saman add ho gaya')}
+ if(d.pick){pick=d.pick;pw=0;hero()}
+ if(d.pw){pw=+d.pw;hero();$(`[data-pw="${pw}"]`).focus()}
+ if('buy'in d){add(by(pick),pw);say(by(pick).n+' add ho gaya')}
+ if(d.day){on[d.day]^=1;milk();$(`[data-day="${d.day}"]`).focus()}
+ if(d.lt){lt=+d.lt;milk();$(`[data-lt="${lt}"]`).focus()}
 });
-function show(){const h=['thali','khata','barni'].includes(location.hash.slice(1))?location.hash.slice(1):'thali';
- $$('.shop').forEach(s=>s.hidden=s.id!==h);$$('[role=tab]').forEach(t=>{const on=t.id==='t-'+h;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});scrollTo(0,0);sync()}
+function show(){const h=['thaila','khata','rack'].includes(location.hash.slice(1))?location.hash.slice(1):'thaila';
+ $$('.shop').forEach(s=>s.hidden=s.id!==h);$$('[role=tab]').forEach(t=>{const o=t.id==='t-'+h;t.setAttribute('aria-selected',o);t.tabIndex=o?0:-1});scrollTo(0,0);sync()}
 addEventListener('hashchange',show);
-add(by('toor'),1000);add(by('basmati'),1000);add(by('anjeer'),250);
-dabba();hero();show();
+add(by('atta'),1);add(by('milk'),1);add(by('tamatar'),0);
+tokri();hero();milk();show();
 }
 </script>
 </body>
