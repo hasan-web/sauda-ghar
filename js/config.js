@@ -3,7 +3,7 @@ const SHOP = {
   naam: "Saudaghar",
 
   // Orders isi number par aayenge. Country code ke saath, bina + ya space ke: "919876543210"
-  whatsapp: "",
+  whatsapp: "919052952952",
 
   // Khaali chhodne par website par nahin dikhega
   phone: "",
