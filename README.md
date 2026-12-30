@@ -21,7 +21,7 @@ Kirana aur supermarket ki website: https://saudagharwholesale.in
 ## Website live karna (Cloudflare)
 
 1. cloudflare.com par account banayein. **Workers & Pages > Create > Import a repository** se yeh repo aur `main` branch chunein.
-   Worker ka naam `saudaghar` hi rakhein (`wrangler.jsonc` jaisa), warna build fail hogi. Build command khaali, deploy command `npx wrangler deploy`.
+   Worker ka naam `sauda-ghar` hi rakhein (`wrangler.jsonc` jaisa), warna build fail hogi. Build command khaali, deploy command `npx wrangler deploy`.
 2. Bane hue Worker mein **Settings > Variables and Secrets** par yeh do **Secret** jodein:
    `RAZORPAY_KEY_ID` aur `RAZORPAY_KEY_SECRET`. Pehle Razorpay ke **Test Mode** wali key lagayein.
    Secret kabhi code, chat ya WhatsApp mein na likhein.
