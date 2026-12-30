@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saudaghar store mockups</title>
+<meta name="claude:search" content="Three clickable homepage mockups for Saudaghar, an Indian kirana and dry fruit store, switched with tabs. Thali is a pomegranate and marigold festive shop with a gift box builder, Khata is a blue and yellow daily grocery with a ledger basket, Barni is a deep green shelf of glass jars. Search, pack sizes and basket work.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Hind:wght@400;500;600;700&family=Marcellus&family=Mukta:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:#1c1c1c;font:16px/1.5 Mukta,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2{line-height:1.08;font-weight:400;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;min-height:44px}
+svg:not(svg svg){display:block;width:100%;height:auto}
+:focus-visible{outline:3px solid var(--focus,#111);outline-offset:2px}
+.w{padding-inline:max(16px,calc((100% - 1240px)/2))}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+
+/* mockup switcher */
+.tabs{display:flex;gap:4px;align-items:center;background:#161616;color:#fff;padding:6px max(16px,calc((100% - 1240px)/2));font:500 15px/1.2 Figtree,sans-serif}
+.tabs span{margin-right:auto;color:#bbb}
+.tabs button{padding:0 16px;border-radius:6px;color:#ddd}
+.tabs button small{font-size:13px;color:#aaa;margin-left:6px}
+.tabs button[aria-selected=true]{background:#fff;color:#111;font-weight:600}
+.tabs button[aria-selected=true] small{color:#555}
+.tabs :focus-visible{outline-color:#fff}
+
+/* shared shop parts, coloured by each concept */
+.shop{background:var(--bg);color:var(--ink);font-family:var(--body)}
+.shop h1,.shop h2,.logo{font-family:var(--disp)}
+.shop h1{font-size:clamp(34px,4.6vw,52px)}
+.shop h2{font-size:clamp(28px,3.2vw,40px)}
+.sec{padding-block:clamp(40px,5vw,72px)}
+.head{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.logo{font-size:30px;line-height:1;white-space:nowrap}
+.nav{display:flex;gap:4px 20px;flex-wrap:wrap}
+.nav button:hover,.foot button:hover{text-decoration:underline;text-underline-offset:5px}
+.find{flex:1 1 240px;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;background:#fff;color:#222;border-radius:var(--r)}
+.find svg{width:18px;flex:none}
+.find input{flex:1;border:0;background:none;height:100%;font-size:16px;outline:0}
+.find:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:var(--r);background:var(--act);color:var(--acti);font-weight:600;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:0 16px;border-radius:var(--r);border:1.5px solid var(--line);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.grid{display:grid;gap:28px 20px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{display:flex;flex-direction:column}
+.card h3{font-size:18px;line-height:1.25;font-weight:600}
+.card .sub{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.card .buy{margin-top:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card .price{font-size:20px;font-weight:700;margin-right:auto;font-variant-numeric:tabular-nums}
+.sel{height:44px;border:1.5px solid var(--line);border-radius:var(--r);background:var(--bg);padding:0 8px;font-size:16px;width:100%;margin-bottom:10px}
+.step{display:inline-flex;align-items:center;border-radius:var(--r);background:var(--act);color:var(--acti);font-weight:700}
+.step button{width:40px;font-size:20px}.step b{min-width:20px;text-align:center}
+.none{grid-column:1/-1;padding:32px 0;font-size:18px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:28px}
+.foot h3{font-size:16px;margin-bottom:4px}
+.foot button{display:block;text-align:left}
+.foot p{max-width:38ch}
+.note{font-size:14px;padding-block:14px;opacity:.85}
+
+/* basket drawer */
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(420px,100%);height:100dvh;max-height:none;max-width:none;background:var(--bg);color:var(--ink);font-family:var(--body)}
+dialog::backdrop{background:#0008}
+.bk{display:flex;flex-direction:column;height:100%;padding:20px;gap:14px}
+.bk header{display:flex;justify-content:space-between;align-items:center}
+.bk h2{font:400 28px/1.1 var(--disp)}
+.bk ul{overflow:auto;flex:1}
+.bk li{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.bk li small{display:block;font-size:14px;color:var(--mute)}
+.bk li>b{min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;background:#161616;color:#fff;padding:12px 18px;border-radius:8px;max-width:calc(100% - 32px);font:500 15px/1.4 Figtree,sans-serif}
+
+/* A: Thali */
+.a{--bg:#fff;--ink:#3a0718;--mute:#7b4a58;--line:#e2c6ce;--act:#8e1238;--acti:#fff;--focus:#f5a800;--r:99px;--disp:"Rozha One",serif;--body:Mukta,sans-serif}
+.a .top{background:#8e1238;color:#fff;padding-block:14px}
+.a .hero{background:#f9b115;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;overflow:hidden;gap:24px}
+.a .hero>div{padding-block:48px}
+.a .hero p{font-size:18px;max-width:40ch;margin:18px 0 26px}
+.a .hero svg{width:122%;margin:-5% 0 -14%}
+.a .cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.a .cats button{font-size:17px;font-weight:600;line-height:1.3}
+.a .cats svg{margin-bottom:10px;transition:rotate .5s}.a .cats button:hover svg{rotate:14deg}
+.a .card .pic{background:#fdeecb;border-radius:50% 50% 14px 14px;padding:12% 12% 9%;margin-bottom:14px}
+.a .card:nth-child(4n+2) .pic{background:#f6dbe2}.a .card:nth-child(4n+3) .pic{background:#e6ecc9}.a .card:nth-child(4n) .pic{background:#fbd9bd}
+.a .gift{background:#8e1238;color:#fff;--focus:#f9b115}
+.a .gift .in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.a .gift p{margin:14px 0 20px;max-width:48ch}
+.a .fills{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.a .fills button{display:flex;align-items:center;gap:10px;border-radius:99px;background:#a62a50;padding:4px 14px 4px 4px;text-align:left;line-height:1.2}
+.a .fills button:hover{background:#b93c62}.a .fills svg{width:44px;flex:none}
+.a .gift .btn{background:#f9b115;color:#3a0718}.a .gift .btn:disabled{background:#c98a9c;cursor:not-allowed}
+.a .gift output{font-size:26px;font-weight:700;margin-right:18px}
+.a .bulk{background:#f9b115}
+.a .bulk .in{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:center}
+.a .bulk li{display:grid;grid-template-columns:100px 1fr auto;gap:14px;align-items:center;padding:10px 0;font-weight:600}
+.a .bulk i{height:22px;background:#8e1238;border-radius:99px}
+.a footer{background:#3a0718;color:#fff}
+
+/* B: Khata */
+.b{--bg:#fff;--ink:#14204f;--mute:#56608a;--line:#ccd3ee;--act:#1f3fc4;--acti:#fff;--focus:#e0202f;--r:8px;--disp:"Baloo 2",sans-serif;--body:Hind,sans-serif}
+.b h1,.b h2,.b .logo{font-weight:800}
+.b .top{background:#ffd21f;padding-block:12px}
+.b .top .logo{color:#c4122a}
+.b .hero{background:#1f3fc4;color:#fff;overflow:hidden}
+.b .hero .t{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;padding-block:32px 24px}
+.b .hero p{max-width:44ch;font-size:17px}
+.b .hero .t .btn{background:#ffd21f;color:#14204f}
+#b-front>svg{width:max(820px,min(100%,1240px));margin-left:50%;translate:-50%}
+.b .main{display:grid;grid-template-columns:180px minmax(0,1fr) 320px;gap:28px;align-items:start}
+.b .aisle{position:sticky;top:16px}
+.b .aisle button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:5px 8px;border-radius:8px;font-weight:500;line-height:1.2}
+.b .aisle svg{width:40px;flex:none}
+.b .aisle button[aria-pressed=true]{background:#ffd21f;font-weight:700}
+.b .main h2{font-size:28px;margin-bottom:16px}
+.b .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.b .card{border:1.5px solid var(--line);border-radius:12px;padding:12px}
+.b .card .pic{width:78%;margin:0 auto 10px}
+.b .card h3{font-size:16px}.b .card .btn{padding:0 16px;min-height:44px}
+.b .khata{position:sticky;top:16px;background:#c4122a;border-radius:12px;padding:14px 14px 14px 26px;box-shadow:inset 12px 0 #970a1e;color:#fff}
+.b .khata h2{font-size:24px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+.b .khata h2 span{font:500 14px Hind}
+.b .page{background:#fffbe9;color:#14204f;border-radius:6px;padding:4px 12px 14px;background-image:linear-gradient(90deg,#0000 calc(100% - 78px),#e98a95 0 calc(100% - 77px),#0000 0)}
+.b .page ul{max-height:46vh;overflow:auto}
+.b .page li{display:grid;grid-template-columns:1fr 60px;gap:0 14px;padding:8px 0;border-bottom:1px solid #c9d2ec;align-items:center;font-weight:500;line-height:1.25}
+.b .page li small{display:block;font-size:13px;color:var(--mute);font-weight:400}
+.b .page li b,.b .page .tot b{text-align:right;font-variant-numeric:tabular-nums}
+.b .page .step{background:none;color:var(--act);margin-left:-12px}
+.b .page .tot{padding:12px 0;border-bottom:3px double #14204f;margin-bottom:12px}
+.b .page .btn{width:100%}
+.b .packs{background:#ffd21f}
+.b .packs .grid{gap:20px}
+.b .packs article{background:#fff;border-radius:12px;padding:20px;display:flex;flex-direction:column}
+.b .packs article h3{font:700 23px/1.2 var(--disp)}
+.b .packs article li{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0;gap:10px}
+.b .packs article ul{margin:10px 0 16px}
+.b .packs .buy{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:22px;font-weight:700}
+.b footer{background:#14204f;color:#fff}
+
+/* C: Barni */
+.c{--bg:#fff;--ink:#10362a;--mute:#51695f;--line:#c3d2c4;--act:#f26b1d;--acti:#1b0d03;--focus:#f26b1d;--r:3px;--disp:Marcellus,serif;--body:Figtree,Mukta,sans-serif}
+.c .top{background:#10362a;color:#fff;padding-block:18px}
+.c .top .find{flex:0 1 260px;margin-left:auto}
+.c .hero{background:#10362a;color:#fff}
+.c .hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center;padding-block:20px 32px}
+.c .big{max-width:400px;margin:auto;width:86%}
+.c .hero p{font-size:17px;max-width:46ch;margin:14px 0 20px;color:#dfe9d2}
+.c .facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:6px 32px;margin-bottom:22px}
+.c .facts small{display:block;font-size:14px;color:#b9ccb0}
+.c .hero .chips{margin-bottom:20px}
+.c .hero .chips button{border-color:#5b7c6b}.c .hero .chips button[aria-pressed=true]{background:#dbe7b4;color:#10362a;border-color:#dbe7b4}
+.c .hero .pay{display:flex;align-items:center;gap:22px;font:400 34px var(--disp)}
+.c .hero .btn{font:600 16px var(--body)}
+.c .shelf{background:#dbe7b4;display:flex;overflow-x:auto;gap:8px;padding-top:26px;scroll-snap-type:x proximity;border-bottom:16px solid #8a5a2c}
+.c .shelf button{flex:1 0 104px;scroll-snap-align:center;font-size:14px;line-height:1.2;font-weight:600;display:flex;flex-direction:column;justify-content:end;gap:8px;color:#10362a;padding:0 4px}
+.c .shelf svg{transition:translate .2s}.c .shelf button:hover svg,.c .shelf [aria-pressed=true] svg{translate:0 -8px}
+.c .shelf button[aria-pressed=true] span{text-decoration:underline;text-decoration-color:#f26b1d;text-decoration-thickness:3px;text-underline-offset:4px}
+.c .shelf button span{order:-1}
+.c .card .pic{background:#eaf0d5;padding:22px 24% 0;margin-bottom:14px;width:100%}
+.c .card:nth-child(3n+2) .pic{background:#dbe7b4}
+.c .card h3{font:400 21px/1.2 var(--disp)}
+.c .grade{background:#dbe7b4}
+.c .grade .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.c .grade article>b{font:400 38px/1 var(--disp);display:block;margin:14px 0 4px}
+.c .grade article svg{background:#10362a}
+.c .lead{max-width:60ch;margin-top:12px;font-size:17px}
+.c .orig button{display:grid;grid-template-columns:84px 1fr 1.4fr auto;gap:20px;width:100%;text-align:left;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.c .orig b{font:400 25px/1.2 var(--disp)}.c .orig button:hover{background:#eaf0d5}
+.c .orig em{font-style:normal;font-weight:600;color:#a83f05;padding-right:8px}
+.c footer{background:#10362a;color:#fff}
+
+.fab{display:none}
+@media(max-width:1080px){
+ .b .main{grid-template-columns:minmax(0,1fr)}.b .khata{display:none}
+ .b .aisle{position:static;display:flex;overflow-x:auto;gap:4px}.b .aisle button{width:auto;flex:none;padding-right:14px}
+ .b .fab{display:flex;position:sticky;bottom:12px;z-index:2;margin:0 16px;background:#c4122a;color:#fff;width:calc(100% - 32px);justify-content:space-between}
+}
+@media(max-width:900px){.nav{order:5;width:100%}.grid,.b .packs .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:1fr 1fr}.a .cats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){
+ .tabs span,.tabs small{display:none}.tabs button{flex:1}
+ .find,.c .top .find{order:4;flex:1 0 100%}.head .btn{margin-left:auto}
+ .a .hero,.a .gift .in,.a .bulk .in,.c .hero .in{grid-template-columns:minmax(0,1fr)}
+ .a .hero>div{padding-block:32px 0}.a .hero svg{width:116%;margin:0 0 -22% -8%}
+ .b .packs .grid,.c .grade .in{grid-template-columns:minmax(0,1fr)}
+ .c .big{width:56%}
+ .b .main .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.logo{font-size:26px}.b .top .logo{font-size:22px}
+ .nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nav button{flex:none}.b .hero p{margin-top:8px}
+ .card .buy .btn,.card .buy .step{width:100%;justify-content:space-between}.card .buy .btn{justify-content:center}
+ .c .card .pic{padding-inline:18%}
+ .c .orig button{grid-template-columns:60px 1fr auto;gap:4px 14px}.c .orig span{grid-column:2/-1;grid-row:2}.c .orig svg{grid-row:1/3}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs>
+<linearGradient id="gAl" x2="0" y2="1"><stop stop-color="#c8813f"/><stop offset="1" stop-color="#8a4a1d"/></linearGradient>
+<linearGradient id="gCa" x2="0" y2="1"><stop stop-color="#fbeccb"/><stop offset="1" stop-color="#e2be85"/></linearGradient>
+<linearGradient id="gAn" x2="0" y2="1"><stop stop-color="#dcae6c"/><stop offset="1" stop-color="#a8713a"/></linearGradient>
+<linearGradient id="gDa" x2="0" y2="1"><stop stop-color="#8a4326"/><stop offset="1" stop-color="#3f160c"/></linearGradient>
+<linearGradient id="gWa" x2="0" y2="1"><stop stop-color="#deb27a"/><stop offset="1" stop-color="#a87440"/></linearGradient>
+<linearGradient id="gEl" x2="0" y2="1"><stop stop-color="#b5cc74"/><stop offset="1" stop-color="#6f8f3a"/></linearGradient>
+<radialGradient id="gBr" cx=".35" cy=".3" r=".9"><stop stop-color="#ffe9a6"/><stop offset=".5" stop-color="#d99a2b"/><stop offset="1" stop-color="#8f5a10"/></radialGradient>
+<radialGradient id="gSt" cx=".35" cy=".3" r=".9"><stop stop-color="#fff"/><stop offset=".6" stop-color="#c5ccd8"/><stop offset="1" stop-color="#7f8899"/></radialGradient>
+<linearGradient id="gGl"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".18" stop-color="#fff" stop-opacity=".05"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="gWd" x2="0" y2="1"><stop stop-color="#c78b4c"/><stop offset="1" stop-color="#7d4b20"/></linearGradient>
+<radialGradient id="gPw" cx=".42" cy=".36" r=".7"><stop stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<g id="almond"><path d="M2-15C13-8 14 12 2 19-11 13-11-7 2-15Z" fill="#0004"/><path d="M0-18C12-10 12 10 0 17-12 10-12-10 0-18Z" fill="url(#gAl)"/><path d="M0-13V12M-5-7Q-7 2-4 10M5-7Q7 2 4 10" fill="none" stroke="#6d3512" stroke-width="1" opacity=".7"/></g>
+<g id="cashew"><path d="M-14-6C-14 16 16 17 17-3 17-11 6-12 6-4 6 3-3 3-4-5-5-15-14-14-14-6Z" fill="#0004" transform="translate(2 3)"/><path d="M-14-6C-14 16 16 17 17-3 17-11 6-12 6-4 6 3-3 3-4-5-5-15-14-14-14-6Z" fill="url(#gCa)"/><path d="M-10-5C-9 10 11 11 13-3" fill="none" stroke="#fffaf0" stroke-width="2" stroke-linecap="round" opacity=".8"/></g>
+<g id="pista"><ellipse cx="2" cy="3" rx="10" ry="15" fill="#0004"/><ellipse rx="10" ry="15" fill="#ecd6a8"/><path d="M0-14C7-6 7 8 0 14-4 6-4-6 0-14Z" fill="#7d9b38"/><path d="M1-9C4-4 4 5 1 9" stroke="#c2d67c" stroke-width="2" fill="none"/><path d="M-7-7Q-9 1-5 9" stroke="#fff8e4" stroke-width="2" fill="none"/></g>
+<g id="walnut"><circle cx="2" cy="3" r="17" fill="#0004"/><path d="M0-17C9-20 18-11 16-2 19 7 11 17 0 16-11 17-19 7-16-2-18-11-9-20 0-17Z" fill="url(#gWa)"/><path d="M0-16V15M-4-12Q-13-8-7-3T-9 9M4-12Q13-8 7-3T9 9M-14 0Q-9 2-5 8M14 0Q9 2 5 8" fill="none" stroke="#7b4d22" stroke-width="1.8" stroke-linecap="round"/></g>
+<g id="anjeer"><circle cx="2" cy="4" r="20" fill="#0005"/><path d="M0-20C12-22 21-10 20 1 20 13 11 21-1 20-13 21-21 11-20-1-20-12-11-21 0-20Z" fill="url(#gAn)"/><path d="M0-5L-3-18M3-4L13-14M5 0L19 2M4 4L12 15M0 5L-2 18M-4 3L-14 12M-5-1L-19-4M-3-4L-12-14" stroke="#7d4e22" stroke-width="1.5" opacity=".65"/><circle r="5" fill="#6d3f19"/><circle cx="1" cy="1" r="2.5" fill="#371c08"/><path d="M-13-10Q-6-17 3-16" stroke="#f6d9a4" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".7"/></g>
+<g id="raisin"><ellipse cx="1" cy="2" rx="11" ry="7.5" fill="#0004"/><ellipse rx="11" ry="7.5" fill="#b9a03c"/><path d="M-8-2Q0-6 8-2M-8 2Q0-1 8 3" stroke="#7c6718" stroke-width="1.2" fill="none"/><path d="M-5-4Q0-6 4-4" stroke="#f0e096" stroke-width="1.6" fill="none"/></g>
+<g id="date"><ellipse cx="2" cy="3" rx="11" ry="20" fill="#0005"/><ellipse rx="11" ry="20" fill="url(#gDa)"/><path d="M-4-14Q-8 0-4 13M3-15Q6 0 3 15" stroke="#2b0c05" stroke-width="1.2" fill="none"/><path d="M-6-9Q-8-2-7 4" stroke="#d98d64" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g id="elaichi"><path d="M2-11C9-5 9 7 2 14-5 7-5-5 2-11Z" fill="#0004"/><path d="M0-15L2-12C8-5 8 6 0 13-8 6-8-5-2-12Z" fill="url(#gEl)"/><path d="M0-11V11M-4-6Q-5 1-3 8M4-6Q5 1 3 8" stroke="#506d22" fill="none"/></g>
+<g id="kesar" fill="none" stroke-linecap="round"><path d="M-18 6Q-4-10 18 2" stroke="#6b0b05" stroke-width="3"/><path d="M-18 5Q-4-11 14 0" stroke="#d3280d" stroke-width="2.4"/><path d="M10-1L19 1M10-1L18-5" stroke="#f0571b" stroke-width="2.4"/></g>
+<g id="pepper"><circle cx="1" cy="1.6" r="6" fill="#0006"/><circle r="6" fill="#3d332d"/><path d="M-4-1Q0-5 3-1T0 4" stroke="#8b7a6c" fill="none"/></g>
+<g id="chilli"><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#0004" transform="translate(1 3)"/><path d="M-19 4C-8 11 10 8 20-6 12-3-4-6-15-3Z" fill="#bd1a14"/><path d="M-12 0Q2 1 12-3" stroke="#f0735b" stroke-width="1.6" fill="none"/><path d="M-16 0L-24-4" stroke="#6c7a2a" stroke-width="3" stroke-linecap="round"/></g>
+<g id="rajma"><path d="M-10-3C-10 11 11 11 11-2 10-9 4-8 2-4 0-1-2-2-3-5-5-10-10-9-10-3Z" fill="#7c1f22"/><path d="M-7-3Q-6-6-4-5M6-4Q9-5 9-1" stroke="#dc8f8a" stroke-width="1.6" fill="none"/></g>
+<g id="chana"><circle cx="1" cy="2" r="8" fill="#0003"/><path d="M0-10L4-7A8 8 0 1 1-4-7Z" fill="#e3b86a"/><path d="M0-7V2" stroke="#a9762c"/><circle cx="-3" cy="-1" r="2" fill="#fbe3ad"/></g>
+<g id="toor"><ellipse cx=".8" cy="1.4" rx="5.5" ry="4.8" fill="#0003"/><ellipse rx="5.5" ry="4.8" fill="#eda71c"/><ellipse cx="-1.4" cy="-1.4" rx="2" ry="1.4" fill="#ffdc7e"/></g>
+<g id="masoor"><ellipse cx=".8" cy="1.4" rx="5.5" ry="4.8" fill="#0003"/><ellipse rx="5.5" ry="4.8" fill="#e8632a"/><ellipse cx="-1.4" cy="-1.4" rx="2" ry="1.4" fill="#ffb185"/></g>
+<g id="moong"><ellipse cx=".8" cy="1.4" rx="5.5" ry="4.4" fill="#0003"/><ellipse rx="5.5" ry="4.4" fill="#6d8a2c"/><path d="M-2-1H2" stroke="#eef3cf" stroke-width="1.4"/></g>
+<g id="rice"><ellipse cx=".7" cy="1.3" rx="11" ry="2.5" fill="#0003"/><ellipse rx="11" ry="2.5" fill="#fdf8ea"/><path d="M-7 .4H7" stroke="#dccda4" stroke-width=".8"/></g>
+<g id="gur"><path d="M-14-8L6-14 16-3 13 12-7 15-16 4Z" fill="#a85a17"/><path d="M-14-8L6-14 16-3-3 1Z" fill="#dd9440"/><path d="M-3 1L16-3 13 12-7 15Z" fill="#8a430c"/></g>
+</defs></svg>
+
+<div class="tabs" role="tablist" aria-label="Mockups"><span>Saudaghar mockups</span>
+<button role="tab" id="t-thali" aria-controls="thali">Thali <small>festive dry fruits</small></button>
+<button role="tab" id="t-khata" aria-controls="khata">Khata <small>daily kirana</small></button>
+<button role="tab" id="t-barni" aria-controls="barni">Barni <small>premium pantry</small></button></div>
+
+<!-- A -->
+<div class="shop a" id="thali" role="tabpanel" aria-labelledby="t-thali">
+<header class="top w head"><div class="logo">Saudaghar</div><label class="find" data-find></label><button class="btn" style="background:#f9b115;color:#3a0718" data-cart>Basket <b data-count>0</b></button>
+<nav class="nav" aria-label="Thali"><button data-go="a-shop" data-cat="dry">Dry fruits</button><button data-go="a-shop" data-cat="spice">Whole spices</button><button data-go="a-gift">Gift boxes</button><button data-go="a-bulk">Bulk orders</button></nav></header>
+<section class="hero w"><div><h1>Dry fruits worth serving to guests</h1><p>Afghani anjeer, Kashmiri walnuts, Kerala cashews and the masalas that go with them. Packed to order, from 100 g.</p><button class="btn" data-go="a-shop">Shop dry fruits</button></div><div id="a-thali" style="padding:0"></div></section>
+<section class="sec w"><div class="cats" id="a-cats"></div></section>
+<section class="w" id="a-shop" style="padding-bottom:clamp(40px,5vw,72px)"><div class="row"><h2 data-title>From the counter</h2><div class="chips" data-chips></div></div><div class="grid" data-grid></div></section>
+<section class="gift sec w" id="a-gift"><div class="in"><div id="a-box"></div><div><h2>Fill your own dabba</h2><p>Choose six fillings, 100 g each, for Diwali, Eid, weddings or a new house. Tap a compartment to empty it.</p><div class="fills" id="a-fills"></div><div class="chips" style="align-items:center"><output id="a-sum"></output><button class="btn" id="a-add">Add dabba to basket</button></div></div></div></section>
+<section class="bulk sec w" id="a-bulk"><div class="in"><div><h2>Buying for a wedding or a shop?</h2><p style="margin:14px 0 22px;max-width:44ch">The more you take, the lower the rate. Mix any items to reach the weight.</p><button class="btn" data-say="The bulk enquiry form comes in the full build.">Ask for a bulk rate</button></div><ul><li>5 kg<i style="width:30%"></i>5% off</li><li>25 kg<i style="width:60%"></i>10% off</li><li>100 kg<i style="width:90%"></i>15% off</li></ul></div></section>
+<footer><div class="foot sec w" data-foot></div></footer></div>
+
+<!-- B -->
+<div class="shop b" id="khata" role="tabpanel" aria-labelledby="t-khata" hidden>
+<header class="top w head"><div class="logo">सौदाघर Saudaghar</div><label class="find" data-find></label><button class="btn" data-cart>Khata <b data-count>0</b></button>
+<nav class="nav" aria-label="Khata"><button data-go="b-shop" data-cat="staple">Dal, chawal, atta</button><button data-go="b-shop" data-cat="spice">Masala</button><button data-go="b-shop" data-cat="dry">Dry fruits</button><button data-go="b-packs">Monthly ration</button></nav></header>
+<section class="hero"><div class="t w"><div><h1>Your mohalla kirana, now online</h1><p>Dal, chawal, masala and mewa weighed out the way you ask for it.</p></div><button class="btn" data-go="b-packs">Order monthly ration</button></div><div id="b-front"></div></section>
+<section class="sec w main" id="b-shop"><div class="aisle" data-aisle></div><div><h2 data-title>All items</h2><div class="grid" data-grid></div></div><aside class="khata" id="b-khata" aria-label="Your khata"></aside></section>
+<button class="btn fab" data-cart><span>Open khata</span><b data-total></b></button>
+<section class="packs sec w" id="b-packs"><div class="row"><h2>The month's ration in one tap</h2></div><div class="grid" id="b-packg"></div></section>
+<footer><div class="foot sec w" data-foot></div></footer></div>
+
+<!-- C -->
+<div class="shop c" id="barni" role="tabpanel" aria-labelledby="t-barni" hidden>
+<header class="top w head"><div class="logo">Saudaghar</div><nav class="nav" aria-label="Barni"><button data-go="c-shop">Shop</button><button data-go="c-grade">Grades</button><button data-go="c-orig">Origins</button></nav><label class="find" data-find></label><button class="btn" data-cart>Basket <b data-count>0</b></button></header>
+<section class="hero"><div class="in w" id="c-hero"></div></section>
+<div class="shelf w" id="c-shelf"></div>
+<section class="sec w" id="c-shop"><div class="row"><h2 data-title>The full pantry</h2><div class="chips" data-chips></div></div><div class="grid" data-grid></div></section>
+<section class="grade sec w" id="c-grade"><h2>What the number on a cashew means</h2><p class="lead">Whole cashews are graded by how many kernels make a pound. A lower number means bigger nuts. Each panel holds about the same weight.</p><div class="in" id="c-gr"></div></section>
+<section class="orig sec w" id="c-orig"><h2 style="margin-bottom:24px">Shop by where it grows</h2><div id="c-or"></div></section>
+<footer><div class="foot sec w" data-foot></div></footer></div>
+
+<dialog id="cart" aria-label="Basket"><div class="bk" id="cartin"></div></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// g = spacing between pieces, s = scale, b = colour behind them, pow = powder
+const I={almond:{g:15,b:'#5b2c10'},cashew:{g:16,b:'#b98f55'},pista:{g:14,b:'#7a6a35'},walnut:{g:20,b:'#6e431c'},anjeer:{g:23,b:'#5e3512'},raisin:{g:11,b:'#6d5a14'},date:{g:18,b:'#2b0d06'},elaichi:{g:11,b:'#4a6320'},kesar:{g:8,b:'#7a1006'},pepper:{g:8,b:'#1f1814'},chilli:{g:12,b:'#6f0d0a'},rajma:{g:12,b:'#430d10'},chana:{g:11,b:'#9a6d2a'},toor:{g:7.5,b:'#b87708'},masoor:{g:7.5,b:'#a83e10'},moong:{g:7.5,b:'#465c17'},rice:{g:8,b:'#d8c89c'},gur:{g:19,b:'#6d3509'},haldi:{pow:1,b:'#eda009'},atta:{pow:1,b:'#e6cfa4'}};
+// id, name, Hindi, category, item, rate per kg (saffron per g), sizes, origin, note
+const P=[
+['anjeer','Afghani anjeer','अंजीर','dry','anjeer',1600,[250,500,1000],'Kandahar, Afghanistan','Sun-dried figs, soft enough to eat as they are. Soak two overnight and have them with warm milk.'],
+['badam','Mamra badam','बादाम','dry','almond',2800,[100,250,500],'Iran','Small, curved and rich in oil. Soak and peel for the morning, or roast with a little salt.'],
+['kaju','Whole kaju W240','काजू','dry','cashew',1100,[250,500,1000],'Kollam, Kerala','Large whole kernels with a clean bite. Good raw, better fried in ghee for pulao.'],
+['pista','Roasted pista','पिस्ता','dry','pista',1300,[250,500,1000],'Iran','Roasted in the shell with light salt, and naturally split so they open with a thumbnail.'],
+['akhrot','Kashmiri akhrot giri','अखरोट','dry','walnut',1500,[250,500,1000],'Anantnag, Kashmir','Light-coloured walnut halves with little bitterness. Keep the jar somewhere cool.'],
+['kishmish','Green kishmish','किशमिश','dry','raisin',560,[250,500,1000],'Kandahar, Afghanistan','Long, shade-dried green raisins, sweet with a slight sharpness. For kheer, pulao and snacking.'],
+['khajur','Ajwa khajur','खजूर','dry','date',1800,[250,500,1000],'Madinah, Saudi Arabia','Dark, soft dates with a mild sweetness that sits closer to prune than caramel.'],
+['kesar','Kashmiri kesar','केसर','spice','kesar',420,[1,2,5],'Pampore, Kashmir','Deep red saffron strands. Steep a pinch in warm milk for ten minutes before you use it.'],
+['elaichi','Green elaichi 8 mm','इलायची','spice','elaichi',3600,[50,100,250],'Idukki, Kerala','Bold green pods with full seeds. Crush just before the chai boils.'],
+['mirch','Kashmiri lal mirch','लाल मिर्च','spice','chilli',720,[100,250,500],'Kashmir','Whole dried chillies, chosen for deep red colour more than heat.'],
+['kali','Kali mirch','काली मिर्च','spice','pepper',980,[100,250,500],'Wayanad, Kerala','Whole black peppercorns. Grind fresh for the best aroma.'],
+['haldi','Haldi powder','हल्दी','spice','haldi',320,[100,250,500],'Erode, Tamil Nadu','Ground turmeric with a warm smell and strong colour, for everyday cooking.'],
+['basmati','Aged basmati','बासमती','staple','rice',180,[1000,2000,5000],'Karnal, Haryana','Long-grain rice, aged so the grains stay separate in biryani and pulao.'],
+['toor','Toor dal','तूर दाल','staple','toor',170,[500,1000,2000],'Latur, Maharashtra','Split pigeon peas that cook down soft for everyday dal and sambar.'],
+['masoor','Masoor dal','मसूर दाल','staple','masoor',120,[500,1000,2000],'Madhya Pradesh','Red lentils, no soaking needed. On the table in about twenty minutes.'],
+['moong','Sabut moong','साबुत मूंग','staple','moong',140,[500,1000,2000],'Rajasthan','Whole green gram for dal, khichdi or sprouting at home.'],
+['rajma','Rajma','राजमा','staple','rajma',190,[500,1000,2000],'Jammu','Small red beans with a creamy centre. Soak overnight.'],
+['chana','Kabuli chana','काबुली चना','staple','chana',160,[500,1000,2000],'Madhya Pradesh','Large white chickpeas for chole and salads. Soak overnight.'],
+['atta','Chakki atta','आटा','staple','atta',52,[1000,5000,10000],'Sehore, Madhya Pradesh','Stone-ground whole wheat flour for soft rotis.'],
+['gur','Desi gur','गुड़','staple','gur',110,[500,1000,2000],'Kolhapur, Maharashtra','Cane jaggery in rough pieces, for chai, chikki and after meals.']
+].map(([id,n,hi,cat,item,rate,sz,from,note])=>({id,n,hi,cat,item,rate,sz,from,note}));
+const by=id=>P.find(p=>p.id===id),C={all:'All',dry:'Dry fruits',spice:'Spices',staple:'Staples'};
+const money=n=>'₹'+Math.round(n).toLocaleString('en-IN'),wt=w=>w<1000?w+' g':w/1000+' kg';
+const cost=(p,w)=>p.id==='kesar'?p.rate*w:p.rate*w/1000;
+
+/* drawing */
+let uid=0;
+const rand=k=>{let s=7;for(const c of k)s=(s*31+c.charCodeAt(0))|0;return()=>{s=(s*1664525+1013904223)|0;return(s>>>0)/2**32}};
+const use=(i,x,y,r,s)=>`<use href="#${i}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r|0}) scale(${s})"/>`;
+function round(item,cx,cy,R,s=1){const c=I[item],id='k'+uid++,q=rand(item+R);let o=`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><g clip-path="url(#${id})"><circle cx="${cx}" cy="${cy}" r="${R}" fill="${c.b}"/>`;
+ if(c.pow)o+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#gPw)"/>`;
+ else{const g=c.g*s*.92;for(let i=Math.ceil((R/g)**2*1.15);i>=0;i--){const r=g*Math.sqrt(i),t=i*2.39996;o+=use(item,cx+r*Math.cos(t)+(q()-.5)*g*.4,cy+r*Math.sin(t)+(q()-.5)*g*.4,q()*360,s)}}
+ return o+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#0005" stroke-width="${R*.09}"/></g>`}
+function box(item,x,y,w,h,s=1){const c=I[item],q=rand(item+w);let o=`<svg x="${x}" y="${y}" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${c.b}"/>`;
+ if(!c.pow){const g=c.g*s*1.5;for(let b=0,j=0;b<h+g;b+=g*.8,j++)for(let a=j%2*g/2;a<w+g;a+=g)o+=use(item,a+(q()-.5)*g*.4,b+(q()-.5)*g*.4,q()*360,s)}
+ return o+'</svg>'}
+const bowlIn=(item,cx,cy,R,m='gBr',s=1)=>`<circle cx="${cx+R*.05}" cy="${cy+R*.1}" r="${R}" fill="#0003"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#${m})"/><circle cx="${cx}" cy="${cy}" r="${R*.92}" fill="#0002"/>`+round(item,cx,cy,R*.88,s);
+const bowl=(item,m)=>`<svg viewBox="0 0 212 218" aria-hidden="true">${bowlIn(item,104,104,100,m)}</svg>`;
+const jarIn=(p,x,y,k,label=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="104" cy="284" rx="92" ry="8" fill="#0003"/><clipPath id="j${++uid}"><path d="M28 48H172Q190 58 190 82V262Q190 284 168 284H32Q10 284 10 262V82Q10 58 28 48Z"/></clipPath><g clip-path="url(#j${uid})"><rect width="200" height="290" fill="#e9f1ea"/><rect y="48" width="200" height="30" fill="#b9cbbd"/>${box(p.item,8,74,184,214)}<rect width="200" height="290" fill="url(#gGl)"/><path d="M24 74V262" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"/></g><rect x="22" y="10" width="156" height="40" rx="7" fill="url(#gWd)"/><path d="M26 22H174M26 36H174" stroke="#5d3412" opacity=".4"/>${label?`<rect x="38" y="142" width="124" height="82" rx="3" fill="#fffdf4"/><text x="100" y="178" text-anchor="middle" font-family="Mukta" font-weight="700" font-size="${p.hi.length>8?21:27}" fill="#10362a">${p.hi}</text><path d="M58 190H142" stroke="#f26b1d" stroke-width="2"/><text x="100" y="210" text-anchor="middle" font-family="Marcellus" font-size="14" fill="#10362a">Saudaghar</text>`:''}</g>`;
+const jar=p=>`<svg viewBox="0 0 208 292" aria-hidden="true">${jarIn(p,2,0,1)}</svg>`;
+const PC={dry:['#c4122a','#fff'],spice:['#ffd21f','#14204f'],staple:['#1f3fc4','#fff']};
+const pouch=p=>{const[c,t]=PC[p.cat];return`<svg viewBox="0 0 200 220" aria-hidden="true"><ellipse cx="100" cy="212" rx="78" ry="6" fill="#0002"/><path d="M26 8H174L170 34Q184 120 176 206Q100 218 24 206Q16 120 30 34Z" fill="${c}"/><path d="M26 8H174L171 28H29Z" fill="#0002"/><path d="M29 28H171" stroke="#fff" stroke-dasharray="4 3" opacity=".7"/><text x="100" y="68" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="${p.hi.length>8?25:31}" fill="${t}">${p.hi}</text>${round(p.item,100,138,54,.85)}<circle cx="100" cy="138" r="55" fill="none" stroke="${t}" stroke-width="4"/><path d="M36 40Q26 120 34 198" stroke="#fff" stroke-width="7" opacity=".28" fill="none" stroke-linecap="round"/></svg>`};
+
+/* big pictures */
+{let o='<circle cx="330" cy="350" r="318" fill="#a35c00" opacity=".35"/><circle cx="320" cy="330" r="318" fill="url(#gBr)"/><circle cx="320" cy="330" r="294" fill="#0002"/><circle cx="320" cy="330" r="290" fill="url(#gBr)"/>';
+ for(let i=0;i<48;i++){const t=i*Math.PI/24;o+=`<circle cx="${320+306*Math.cos(t)}" cy="${330+306*Math.sin(t)}" r="4" fill="#8f5a10"/>`}
+ ['pista','date','almond','raisin','walnut','cashew'].forEach((k,i)=>{const t=i*Math.PI/3-.5;o+=bowlIn(k,320+190*Math.cos(t),330+190*Math.sin(t),88)});
+ o+=bowlIn('anjeer',320,330,92);
+ o+=use('almond',26,70,40,1.3)+use('cashew',70,30,-20,1.3)+use('elaichi',16,130,70,1.3)+use('elaichi',610,40,20,1.4)+use('pista',30,590,60,1.3)+use('kesar',580,80,30,1.4);
+ $('#a-thali').innerHTML=`<svg viewBox="0 0 650 660" role="img" aria-label="Brass thali with bowls of figs, almonds, pistachios, dates, raisins, walnuts and cashews">${o}</svg>`}
+{let o='<rect x="60" y="84" width="1120" height="316" fill="#f3e3bd"/><rect x="60" y="84" width="1120" height="60" fill="#0002"/>';
+ const sh=['kaju','badam','pista','kishmish','akhrot','khajur','elaichi','kali','mirch','haldi','anjeer','rajma','chana'];
+ for(let r=0;r<2;r++){const y=226+r*88;for(let i=0;i<13;i++)o+=jarIn(by(sh[(i+r*5)%13]),84+i*82.5,y-73,.255,0);o+=`<rect x="60" y="${y}" width="1120" height="10" fill="#8a5a2c"/><rect x="60" y="${y+10}" width="1120" height="7" fill="#0002"/>`}
+ o+='<rect x="40" y="348" width="1160" height="60" fill="#c4122a"/><rect x="40" y="340" width="1160" height="12" fill="#ffd21f"/>';
+ ['toor','rice','masoor','moong','rajma','chana'].forEach((k,i)=>{const x=150+i*150+(i>2?190:0);const id='s'+uid++;o+=`<path d="M${x-62} 326Q${x-76} 400 ${x-60} 420H${x+60}Q${x+76} 400 ${x+62} 326Z" fill="#c79a5b"/><path d="M${x-40} 340V410M${x-14} 344V410M${x+14} 344V410M${x+40} 340V410" stroke="#a0763c" stroke-width="2"/><clipPath id="${id}"><path d="M${x-58} 326Q${x} 262 ${x+58} 326Q${x} 344 ${x-58} 326Z"/></clipPath><g clip-path="url(#${id})">${box(k,x-60,284,120,60)}</g><path d="M${x-62} 324Q${x} 346 ${x+62} 324" stroke="#e5c083" stroke-width="11" fill="none" stroke-linecap="round"/>`});
+ o+='<g><path d="M592 340H648L640 322H600Z" fill="#14204f"/><path d="M620 324V250M556 262H684" stroke="#14204f" stroke-width="7" stroke-linecap="round"/><path d="M556 262L534 300H578ZM684 262L662 300H706Z" fill="none" stroke="#14204f" stroke-width="2"/><path d="M528 300H584Q578 318 556 318T528 300ZM656 300H712Q706 318 684 318T656 300Z" fill="url(#gBr)"/></g>';
+ for(let i=0;i<20;i++)o+=`<path d="M${40+i*58} 84H${98+i*58}V122A29 24 0 0 1 ${40+i*58} 122Z" fill="${i%2?'#fff':'#e0202f'}"/>`;
+ o+='<rect x="40" y="84" width="1160" height="8" fill="#0002"/><rect x="40" y="4" width="1160" height="82" fill="#ffd21f"/><rect x="48" y="12" width="1144" height="66" fill="none" stroke="#c4122a" stroke-width="3"/><text x="620" y="63" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="50" fill="#c4122a">सौदाघर किराना स्टोर</text><text x="76" y="54" font-family="Baloo 2" font-weight="700" font-size="25" fill="#14204f">दाल, चावल, मसाला</text><text x="1164" y="54" text-anchor="end" font-family="Baloo 2" font-weight="700" font-size="25" fill="#14204f">मेवा, गुड़, आटा</text>';
+ $('#b-front').innerHTML=`<svg viewBox="0 0 1240 400" role="img" aria-label="Kirana shopfront with a painted sign, shelves of jars, sacks of dal and a weighing scale">${o}</svg>`}
+
+/* basket */
+const cart=new Map();let cat='all',q='',pick='anjeer',pw=250;const size={};
+const put=(k,d,item)=>{const e=cart.get(k)||{...item,q:0};e.q+=d;e.q>0?cart.set(k,e):cart.delete(k);sync()};
+const add=(p,w,n=1)=>put(p.id+'|'+w,n,{n:p.n,s:wt(w),c:cost(p,w)});
+const sum=()=>[...cart.values()].reduce((a,e)=>a+e.q*e.c,0);
+const step=(k,e)=>`<span class="step"><button data-k="${k}" data-d="-1" aria-label="One less ${e.n}">−</button><b>${e.q}</b><button data-k="${k}" data-d="1" aria-label="One more ${e.n}">+</button></span>`;
+let tm;const say=t=>{const e=$('#toast');if($('#cart').open)$('#cart').append(e);else document.body.append(e);e.textContent=t;e.hidden=false;clearTimeout(tm);tm=setTimeout(()=>e.hidden=true,2600)};
+
+const views=[['#thali',p=>bowl(p.item),p=>p.from],['#khata',pouch,p=>p.hi],['#barni',jar,p=>p.from]];
+function grids(){
+ const t=q.trim().toLowerCase(),hit=P.filter(p=>(cat==='all'||p.cat===cat)&&(p.n+p.hi+p.from+C[p.cat]).toLowerCase().includes(t));
+ for(const[v,pic,sub]of views){const r=$(v);if(r.hidden)continue;
+  const list=t||cat!=='all'||v==='#khata'?hit:v==='#thali'?hit.slice(0,8):hit.slice(0,12);
+  r.querySelector('[data-title]').textContent=t?`${hit.length} result${hit.length===1?'':'s'} for “${q.trim()}”`:cat==='all'?{'#thali':'From the counter','#khata':'All items','#barni':'The full pantry'}[v]:C[cat];
+  r.querySelector('[data-grid]').innerHTML=list.map(p=>{const w=size[p.id]||p.sz[0],k=p.id+'|'+w,e=cart.get(k);return`<article class="card"><div class="pic">${pic(p)}</div><h3>${p.n}</h3><p class="sub">${sub(p)}</p><select class="sel" id="${v.slice(1)}-${p.id}" data-size="${p.id}" aria-label="Pack size for ${p.n}">${p.sz.map(s=>`<option value="${s}"${s===w?' selected':''}>${wt(s)}</option>`).join('')}</select><div class="buy"><span class="price">${money(cost(p,w))}</span>${e?step(k,e):`<button class="btn" data-add="${p.id}" aria-label="Add ${p.n}">Add</button>`}</div></article>`}).join('')||`<p class="none">Nothing matches that. Try “anjeer”, “dal” or “Kerala”. <button class="btn" data-clear>Show everything</button></p>`;
+ }
+ $$('[data-chips]').forEach(e=>e.innerHTML=Object.entries(C).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${n}</button>`).join(''));
+ $('[data-aisle]').innerHTML=Object.entries(C).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${k===cat}">${bowl({all:'raisin',dry:'almond',spice:'chilli',staple:'toor'}[k],'gSt')}${n}</button>`).join('');
+}
+function sync(){
+ const n=[...cart.values()].reduce((a,e)=>a+e.q,0),L=[...cart];
+ $$('[data-count]').forEach(e=>e.textContent=n);$$('[data-total]').forEach(e=>e.textContent=money(sum()));
+ const pay=`<button class="btn" data-say="Checkout comes in the full build."${n?'':' disabled'}>Go to checkout</button>`;
+ $('#b-khata').innerHTML=`<h2>Your khata <span>${n} item${n===1?'':'s'}</span></h2><div class="page"><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small>${step(k,e)}</div><b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Nothing written yet. Add an item.</li>'}</ul><div class="tot"><span>Total</span><b>${money(sum())}</b></div>${pay}</div>`;
+ $('#cartin').innerHTML=`<header><h2>${$('#khata').hidden?'Your basket':'Your khata'}</h2><button data-close>Close</button></header><ul>${L.map(([k,e])=>`<li><div>${e.n}<small>${e.s}</small></div>${step(k,e)}<b>${money(e.q*e.c)}</b></li>`).join('')||'<li>Your basket is empty.</li>'}</ul><div class="tot"><span>Total</span><span>${money(sum())}</span></div>${pay}`;
+ grids();
+}
+
+/* A extras */
+$('#a-cats').innerHTML=[['almond','Nuts','dry',''],['anjeer','Anjeer','all','anjeer'],['date','Khajur','all','khajur'],['kesar','Kesar','all','kesar'],['elaichi','Whole spices','spice',''],['toor','Dal and rice','staple','']].map(([i,n,c,s])=>`<button data-go="a-shop" data-cat="${c}" data-q="${s}">${bowl(i,'gBr')}${n}</button>`).join('');
+let fill=['anjeer','badam','pista','kaju',null,null];
+$('#a-fills').innerHTML=P.filter(p=>p.cat==='dry').concat(by('elaichi')).map(p=>`<button data-fill="${p.id}">${bowl(p.item)}<span>${p.n}</span></button>`).join('');
+function dabba(){
+ let o='<rect x="14" y="22" width="600" height="420" rx="18" fill="#0004"/><rect x="4" y="4" width="600" height="420" rx="18" fill="#f9b115"/><rect x="14" y="14" width="580" height="400" rx="12" fill="none" stroke="#8e1238" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>';
+ fill.forEach((f,i)=>{const x=28+i%3*188,y=28+(i>2)*188;o+=`<g data-slot="${i}" ${f?`role="button" tabindex="0" aria-label="Remove ${by(f).n}" style="cursor:pointer"`:''}>${f?box(by(f).item,x,y,176,184,1.25):`<rect x="${x}" y="${y}" width="176" height="184" fill="#c67f04"/><path d="M${x+88} ${y+76}v32m-16-16h32" stroke="#f9d27c" stroke-width="5" stroke-linecap="round"/>`}<path d="M${x} ${y+184}V${y}H${x+176}" fill="none" stroke="#0005" stroke-width="10"/></g>`});
+ $('#a-box').innerHTML=`<svg viewBox="0 0 620 446" role="group" aria-label="Gift box with six compartments">${o}</svg>`;
+ const n=fill.filter(Boolean).length;$('#a-sum').textContent=money(boxCost());$('#a-add').disabled=n<6;$('#a-add').textContent=n<6?`Choose ${6-n} more`:'Add dabba to basket';
+}
+const boxCost=()=>150+fill.filter(Boolean).reduce((a,f)=>a+cost(by(f),100),0);
+/* B extras */
+const packs=[['For two',[['atta',5000],['basmati',1000],['toor',1000],['masoor',500],['haldi',100],['gur',500]]],['For a family of four',[['atta',10000],['basmati',5000],['toor',2000],['rajma',1000],['chana',1000],['haldi',250]]],['Chai and mewa top-up',[['elaichi',50],['gur',1000],['badam',250],['kishmish',250],['kaju',250],['kali',100]]]];
+$('#b-packg').innerHTML=packs.map(([n,l],i)=>`<article><h3>${n}</h3><ul>${l.map(([d,w])=>`<li>${by(d).n}<span>${wt(w)}</span></li>`).join('')}</ul><div class="buy">${money(l.reduce((a,[d,w])=>a+cost(by(d),w),0))}<button class="btn" style="font-size:16px" data-pack="${i}">Add all ${l.length}</button></div></article>`).join('');
+/* C extras */
+const shelf=['anjeer','badam','kaju','pista','akhrot','kishmish','khajur','kesar','elaichi','mirch'];
+function hero(){const p=by(pick);
+ $('#c-hero').innerHTML=`<div><h1>${p.n}</h1><p>${p.note}</p><div class="facts"><div><small>Grown in</small>${p.from}</div><div><small>Rate</small>${p.id==='kesar'?money(p.rate)+' per g':money(p.rate/10)+' per 100 g'}</div></div><div class="chips" role="group" aria-label="Pack size">${p.sz.map(s=>`<button data-pw="${s}" aria-pressed="${s===pw}">${wt(s)}</button>`).join('')}</div><div class="pay">${money(cost(p,pw))}<button class="btn" data-buy>Add to basket</button></div></div><div class="big">${jar(p)}</div>`;
+ $$('#c-shelf button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pick===pick))}
+$('#c-shelf').innerHTML=shelf.map(k=>`<button data-pick="${k}">${jar(by(k))}<span>${by(k).n}</span></button>`).join('');
+$('#c-gr').innerHTML=[['W180','170 to 180 kernels a pound','Largest of the three. For gifting and serving whole.',5,3,1.9],['W240','220 to 240 kernels a pound','Large and good value. For snacking and pulao.',5,4,1.72],['W320','300 to 320 kernels a pound','The everyday size. For gravies, barfi and baking.',7,4,1.35]].map(([g,n,t,a,b,s])=>{let o='';const r=rand(g);for(let i=0;i<a*b;i++)o+=use('cashew',(i%a+.5)*400/a,(Math.floor(i/a)+.5)*240/b,r()*360,s);return`<article><svg viewBox="0 0 400 240" aria-hidden="true">${o}</svg><b>${g}</b><strong>${n}</strong><p>${t}</p></article>`}).join('');
+$('#c-or').innerHTML=[['Kashmir','Saffron, walnuts and red chillies','walnut'],['Kerala','Cashews, cardamom and black pepper','elaichi'],['Afghanistan','Figs and green raisins','anjeer'],['Iran','Mamra almonds and pistachios','pista']].map(([n,t,i])=>`<button data-go="c-shop" data-cat="all" data-q="${n}">${bowl(i,'gSt')}<b>${n}</b><span>${t}</span><em>See ${P.filter(p=>p.from.includes(n)).length}</em></button>`).join('');
+
+$$('[data-find]').forEach((e,i)=>e.innerHTML=`<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5"/></svg><span class="sr">Search</span><input id="find${i}" type="search" placeholder="Search anjeer, dal, kesar" autocomplete="off">`);
+$$('[data-foot]').forEach(e=>e.innerHTML=`<div><div class="logo">Saudaghar</div><p style="margin-top:12px">Dry fruits, spices and kirana staples, weighed and packed to order.</p></div><div><h3>Shop</h3>${['dry','spice','staple'].map(c=>`<button data-go="${e.closest('.shop').querySelector('[data-grid]').closest('section').id}" data-cat="${c}">${C[c]}</button>`).join('')}</div><div><h3>Help</h3>${['Delivery','Returns','Contact'].map(t=>`<button data-say="The ${t.toLowerCase()} page comes in the full build.">${t}</button>`).join('')}</div><div><h3>Visit the shop</h3><p>Your address, phone number, opening hours and FSSAI licence number go here.</p></div><p class="note" style="grid-column:1/-1;max-width:none">Mockup. Prices, discounts, origins and pack sizes are samples.</p>`);
+
+/* events */
+const find=t=>{q=t;$$('[data-find] input').forEach(i=>{if(i.value!==t)i.value=t});grids()};
+document.addEventListener('input',e=>{if(e.target.type==='search')find(e.target.value)});
+document.addEventListener('change',e=>{const i=e.target.dataset.size;if(i){size[i]=+e.target.value;const id=e.target.id;grids();document.getElementById(id)?.focus()}});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Enter'&&e.target.type==='search')e.target.closest('.shop').querySelector('[data-grid]').closest('section').scrollIntoView({behavior:'smooth'});
+ if((e.key==='Enter'||e.key===' ')&&e.target.dataset.slot){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}
+ if(e.target.role==='tab'&&/Arrow(Left|Right)/.test(e.key)){const t=$$('[role=tab]'),n=t[(t.indexOf(e.target)+(e.key==='ArrowRight'?1:2))%3];n.focus();n.click()}});
+document.addEventListener('click',e=>{
+ if(e.target===$('#cart'))return $('#cart').close();
+ const b=e.target.closest('button,[data-slot]');if(!b)return;const d=b.dataset;
+ if(b.role==='tab'){history.replaceState(null,'','#'+b.getAttribute('aria-controls'));return show()}
+ if(d.cat){cat=d.cat;find(d.q||'')}
+ if(d.go)document.getElementById(d.go).scrollIntoView({behavior:'smooth'});
+ if(d.add){const p=by(d.add);add(p,size[p.id]||p.sz[0]);say(p.n+' added')}
+ if(d.k){const s=`[data-k="${d.k}"][data-d="${d.d}"]`,h='#'+(b.closest('[id]')?.id||'');put(d.k,+d.d);document.querySelector(`${h} ${s}`)?.focus()}
+ if('cart'in d){sync();$('#cart').className=b.closest('.shop').classList[1];$('#cart').showModal()}
+ if('close'in d)$('#cart').close();
+ if('clear'in d){cat='all';find('')}
+ if(d.say)say(d.say);
+ if(d.fill){const i=fill.indexOf(null);if(i<0)say('The dabba is full. Tap a compartment to empty it.');else{fill[i]=d.fill;dabba()}}
+ if(d.slot&&fill[d.slot]){fill[d.slot]=null;dabba()}
+ if(b.id==='a-add'){const f=[...fill].sort();put('box'+f.join(),1,{n:'Gift dabba',s:f.map(x=>by(x).n).join(', '),c:boxCost()});say('Gift dabba added')}
+ if(d.pack){packs[d.pack][1].forEach(([i,w])=>add(by(i),w));say(packs[d.pack][0]+' added')}
+ if(d.pick){pick=d.pick;pw=by(pick).sz[0];hero()}
+ if(d.pw){pw=+d.pw;hero()}
+ if('buy'in d){add(by(pick),pw);say(by(pick).n+' added')}
+});
+function show(){const h=['thali','khata','barni'].includes(location.hash.slice(1))?location.hash.slice(1):'thali';
+ $$('.shop').forEach(s=>s.hidden=s.id!==h);$$('[role=tab]').forEach(t=>{const on=t.id==='t-'+h;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});scrollTo(0,0);sync()}
+addEventListener('hashchange',show);
+add(by('toor'),1000);add(by('basmati'),1000);add(by('anjeer'),250);
+dabba();hero();show();
+}
+</script>
+</body>
+</html>
